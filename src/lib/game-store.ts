@@ -5,6 +5,7 @@ import {
   cardsFuture,
   cardsFeel,
   calculerScores,
+  calculerTousLesScores,
   type Card,
   type Criterion,
   type Result,
@@ -32,6 +33,7 @@ type State = {
   prev: () => void;
   hasCurrentSelection: () => boolean;
   results: () => Result[];
+  fullResults: () => Result[];
   reset: () => void;
 };
 
@@ -46,6 +48,16 @@ const initialSelections = (): Selections => ({
 
 function criteriaOf(cards: Card[], ids: string[]): Criterion[] {
   return cards.filter((c) => ids.includes(c.id)).map((c) => c.criterion);
+}
+
+function currentCriteria(sel: Selections) {
+  const directs: Criterion[] = [
+    ...criteriaOf(cardsLove, sel.love),
+    ...criteriaOf(cardsFuture, sel.future),
+    ...criteriaOf(cardsFeel, sel.feel),
+  ];
+  const detestes = criteriaOf(cardsHate, sel.hate);
+  return { directs, detestes };
 }
 
 export const useGame = create<State>((set, get) => ({
@@ -87,14 +99,13 @@ export const useGame = create<State>((set, get) => ({
   },
 
   results: () => {
-    const sel = get().selections;
-    const directs: Criterion[] = [
-      ...criteriaOf(cardsLove, sel.love),
-      ...criteriaOf(cardsFuture, sel.future),
-      ...criteriaOf(cardsFeel, sel.feel),
-    ];
-    const detestes = criteriaOf(cardsHate, sel.hate);
+    const { directs, detestes } = currentCriteria(get().selections);
     return calculerScores(directs, detestes, 5);
+  },
+
+  fullResults: () => {
+    const { directs, detestes } = currentCriteria(get().selections);
+    return calculerTousLesScores(directs, detestes);
   },
 
   reset: () => set({ step: "intro", selections: initialSelections() }),

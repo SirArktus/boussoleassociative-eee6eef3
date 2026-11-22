@@ -129,10 +129,11 @@ export type Result = {
   categorie?: string;
 };
 
-export function calculerScores(
+// Scores de toutes les associations (pas seulement le top N) — utilisé pour
+// l'affichage (slice côté appelant) et pour le logging à des fins d'analyse.
+export function calculerTousLesScores(
   directs: Criterion[],
   detestes: Criterion[],
-  top = 5,
 ): Result[] {
   const dSet = new Set(directs);
   const hSet = new Set(detestes);
@@ -157,6 +158,13 @@ export function calculerScores(
         categorie: asso.categorie,
       };
     })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, top);
+    .sort((a, b) => b.score - a.score);
+}
+
+export function calculerScores(
+  directs: Criterion[],
+  detestes: Criterion[],
+  top = 5,
+): Result[] {
+  return calculerTousLesScores(directs, detestes).slice(0, top);
 }

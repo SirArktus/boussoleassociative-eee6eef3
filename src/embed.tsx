@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { GameApp } from "@/components/game/GameApp";
+import { setAnalyticsSource } from "@/lib/analytics";
 import widgetCss from "./widget-styles.css?inline";
 
 const TAG_NAME = "boussole-associative";
@@ -13,6 +14,8 @@ class BoussoleAssociativeElement extends HTMLElement {
 
   connectedCallback() {
     if (this.root) return;
+
+    setAnalyticsSource("widget");
 
     const shadow = this.shadowRoot ?? this.attachShadow({ mode: "open" });
 

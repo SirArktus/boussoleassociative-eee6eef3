@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useGame, type PickKey } from "@/lib/game-store";
+import { logPlaythrough } from "@/lib/analytics";
 import {
   cardsLove,
   cardsHate,
@@ -157,9 +158,22 @@ const MEDALS = ["🥇", "🥈", "🥉", "4.", "5."];
 
 function ResultsScreen() {
   const compute = useGame((s) => s.results);
+  const computeFull = useGame((s) => s.fullResults);
+  const selections = useGame((s) => s.selections);
   const prev = useGame((s) => s.prev);
   const reset = useGame((s) => s.reset);
   const results = useMemo(() => compute(), [compute]);
+  const logged = useRef(false);
+
+  useEffect(() => {
+    if (logged.current) return;
+    logged.current = true;
+    logPlaythrough({ selections, fullResults: computeFull(), top5: results });
+    // Un seul log par atterrissage sur l'écran résultats (identifié par le
+    // montage de ce composant) — pas à chaque re-render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <Screen keyId="results">
       <motion.div
