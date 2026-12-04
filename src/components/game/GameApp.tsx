@@ -1,23 +1,23 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useRef } from "react";
-import { useGame, type PickKey } from "@/lib/game-store";
-import { logPlaythrough } from "@/lib/analytics";
-import {
-  cardsLove,
-  cardsHate,
-  cardsFuture,
-  cardsFeel,
-  type Card,
-} from "@/lib/game-data";
+import { useEffect } from "react";
+import { useGame, type PickKey, type Step } from "@/lib/game-store";
+import { cardsLove, cardsHate, cardsFuture, cardsFeel, type Card } from "@/lib/game-data";
 import { Screen, Title, Sub, NavBar, AppHeader } from "@/components/game/Screen";
 import { CardGrid } from "@/components/game/CardGrid";
 import { Compass } from "@/components/game/Compass";
+import { SwipeDeck } from "@/components/game/SwipeDeck";
+import { ResultsScreen } from "@/components/game/ResultsScreen";
+import { Browse } from "@/components/game/Browse";
+import { AssoDetailSheet } from "@/components/game/AssoDetailSheet";
+
+// Full-page screens that bring their own header (logo + actions).
+const FULL_PAGE: Step[] = ["swipe", "results", "browse"];
 
 export function GameApp() {
   const step = useGame((s) => s.step);
   return (
     <main className="min-h-screen flex items-start justify-center">
-      {step !== "welcome" && <AppHeader />}
+      {step !== "welcome" && !FULL_PAGE.includes(step) && <AppHeader />}
       <AnimatePresence mode="wait">
         {step === "welcome" && <Welcome key="welcome" />}
         {step === "intro" && <Intro key="intro" />}
@@ -43,8 +43,11 @@ export function GameApp() {
             cards={cardsFeel}
           />
         )}
+        {step === "swipe" && <SwipeDeck key="swipe" />}
         {step === "results" && <ResultsScreen key="results" />}
+        {step === "browse" && <Browse key="browse" />}
       </AnimatePresence>
+      <AssoDetailSheet />
     </main>
   );
 }
@@ -71,7 +74,7 @@ function Welcome() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.7 }}
-        className="font-display text-4xl sm:text-5xl md:text-6xl text-center text-foreground leading-[1.05] mb-4"
+        className="font-display font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-center text-foreground leading-[1.05] mb-4"
       >
         La boussole associative
       </motion.h1>
@@ -89,6 +92,7 @@ function Welcome() {
 
 function Intro() {
   const next = useGame((s) => s.next);
+  const goto = useGame((s) => s.goto);
   return (
     <Screen keyId="intro">
       <Title>En 3 minutes, je découvre les associations faites pour moi.</Title>
@@ -98,11 +102,7 @@ function Intro() {
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.97 }}
           onClick={next}
-          className="w-full rounded-full py-4 px-6 font-semibold text-primary-foreground shadow-[var(--shadow-soft)]"
-          style={{
-            background:
-              "linear-gradient(135deg, oklch(0.78 0.15 40), oklch(0.72 0.16 25))",
-          }}
+          className="w-full rounded-full py-4 px-6 font-semibold text-primary-foreground bg-gradient-sunset shadow-glow"
         >
           ✨ Lançons la recherche !
         </motion.button>
@@ -114,20 +114,19 @@ function Intro() {
         >
           Je sais déjà ce que je veux
         </a>
+        <button
+          type="button"
+          onClick={() => goto("browse")}
+          className="text-center text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 py-1"
+        >
+          Parcourir toutes les associations
+        </button>
       </div>
     </Screen>
   );
 }
 
-function PickScreen({
-  stepKey,
-  title,
-  cards,
-}: {
-  stepKey: PickKey;
-  title: string;
-  cards: Card[];
-}) {
+function PickScreen({ stepKey, title, cards }: { stepKey: PickKey; title: string; cards: Card[] }) {
   const toggleChoice = useGame((s) => s.toggleChoice);
   const next = useGame((s) => s.next);
   const prev = useGame((s) => s.prev);
@@ -135,9 +134,7 @@ function PickScreen({
   return (
     <Screen keyId={stepKey}>
       <Title>{title}</Title>
-      <p className="text-sm text-muted-foreground/80 mt-2">
-        Je peux choisir plusieurs cartes.
-      </p>
+      <p className="text-sm text-muted-foreground/80 mt-2">Je peux choisir plusieurs cartes.</p>
       <div className="h-3" />
       <CardGrid
         cards={cards}
@@ -150,83 +147,6 @@ function PickScreen({
         nextDisabled={selectedIds.length === 0}
         nextLabel={stepKey === "feel" ? "Voir mes associations" : "Suivant"}
       />
-    </Screen>
-  );
-}
-
-const MEDALS = ["🥇", "🥈", "🥉", "4.", "5."];
-
-function ResultsScreen() {
-  const compute = useGame((s) => s.results);
-  const computeFull = useGame((s) => s.fullResults);
-  const selections = useGame((s) => s.selections);
-  const prev = useGame((s) => s.prev);
-  const reset = useGame((s) => s.reset);
-  const results = useMemo(() => compute(), [compute]);
-  const logged = useRef(false);
-
-  useEffect(() => {
-    if (logged.current) return;
-    logged.current = true;
-    logPlaythrough({ selections, fullResults: computeFull(), top5: results });
-    // Un seul log par atterrissage sur l'écran résultats (identifié par le
-    // montage de ce composant) — pas à chaque re-render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return (
-    <Screen keyId="results">
-      <motion.div
-        initial={{ scale: 0.7, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Compass spinning={false} />
-      </motion.div>
-      <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground/80 mt-6 mb-2">
-        Mes associations
-      </p>
-      <Title>Voici ce qui me ressemble.</Title>
-      <Sub>Rendez-vous sur leur stand au Forum des associations.</Sub>
-
-      <div className="space-y-3 w-full max-w-xl">
-        {results.map((r, i) => (
-          <motion.article
-            key={r.nom}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.5,
-              delay: i * 0.12,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="w-full rounded-3xl bg-card border border-border/60 shadow-[var(--shadow-card)] p-5 flex items-center gap-4"
-          >
-            <span className="text-2xl w-9 shrink-0 text-center">{MEDALS[i]}</span>
-            <h2 className="font-display text-xl sm:text-2xl text-foreground flex-1 leading-tight">
-              {r.nom}
-            </h2>
-            <span className="text-sm font-medium px-3 py-1 rounded-full bg-accent/60 text-accent-foreground whitespace-nowrap">
-              Stand {r.stand}
-            </span>
-          </motion.article>
-        ))}
-      </div>
-
-      <div className="mt-10 flex flex-wrap gap-3 justify-center w-full">
-        <button
-          onClick={prev}
-          className="rounded-full py-3 px-6 font-medium border border-border/70 bg-card/70 backdrop-blur text-foreground hover:bg-card transition-colors"
-        >
-          ← Précédent
-        </button>
-        <button
-          onClick={reset}
-          className="rounded-full py-3 px-6 font-medium text-muted-foreground hover:text-foreground"
-        >
-          ↻ Rejouer
-        </button>
-      </div>
     </Screen>
   );
 }

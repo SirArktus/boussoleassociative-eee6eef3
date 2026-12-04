@@ -25,11 +25,7 @@ export function CardGrid({ cards, onPick, selectedIds = [] }: Props) {
             whileTap={{ scale: 0.97 }}
             className={`group relative overflow-hidden rounded-2xl bg-card p-2.5 sm:p-3 text-left aspect-square flex flex-col items-center justify-center gap-1 text-center transition-all ${
               isOrphan ? "col-start-2" : ""
-            } ${
-              isSelected
-                ? "border-2"
-                : "border border-border/60 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-soft)]"
-            }`}
+            } ${isSelected ? "border-2" : "border border-border/60 shadow-card hover:shadow-soft"}`}
             style={
               isSelected
                 ? {
@@ -38,9 +34,9 @@ export function CardGrid({ cards, onPick, selectedIds = [] }: Props) {
                     // those compose through chained --tw-ring-*/@property
                     // custom properties that don't reliably resolve inside
                     // a Shadow DOM (the embed widget) across browsers.
-                    borderColor: "oklch(0.75 0.15 40)",
+                    borderColor: "var(--primary)",
                     boxShadow:
-                      "0 0 0 4px oklch(0.75 0.15 40 / 0.2), 0 10px 40px -12px oklch(0.7 0.12 40 / 0.25)",
+                      "0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent), var(--shadow-card)",
                   }
                 : undefined
             }
@@ -50,7 +46,7 @@ export function CardGrid({ cards, onPick, selectedIds = [] }: Props) {
               {c.label}
             </div>
             <div
-              className={`absolute inset-0 pointer-events-none transition-opacity bg-gradient-to-br from-[oklch(0.9_0.09_55/0.25)] to-transparent ${
+              className={`absolute inset-0 pointer-events-none transition-opacity bg-gradient-sunset-soft ${
                 isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"
               }`}
             />

@@ -12,13 +12,10 @@ import {
 } from "@/lib/game-data";
 
 export type Step =
-  | "welcome"
-  | "intro"
-  | "love"
-  | "hate"
-  | "future"
-  | "feel"
-  | "results";
+  "welcome" | "intro" | "love" | "hate" | "future" | "feel" | "swipe" | "results" | "browse";
+
+/** How many top-ranked associations the player swipes through. */
+export const SWIPE_DECK_SIZE = 15;
 
 export type PickKey = "love" | "hate" | "future" | "feel";
 
@@ -27,6 +24,14 @@ type Selections = Record<PickKey, string[]>;
 type State = {
   step: Step;
   selections: Selections;
+  /** Full ranking, computed once when the questionnaire is finished. */
+  ranked: Result[];
+  swipeIndex: number;
+  /** Association names (ids) the player matched / passed. */
+  liked: string[];
+  passed: string[];
+  /** Association whose detail sheet is open. */
+  selectedId: string | null;
   goto: (s: Step) => void;
   toggleChoice: (key: PickKey, id: string) => void;
   next: () => void;
@@ -34,10 +39,16 @@ type State = {
   hasCurrentSelection: () => boolean;
   results: () => Result[];
   fullResults: () => Result[];
+  criteria: () => { directs: Criterion[]; detestes: Criterion[] };
+  /** Swipe the current deck card: advances the deck. */
+  swipe: (id: string, decision: "like" | "pass") => void;
+  /** Add a match without moving the deck (catalogue, detail sheet). */
+  addLike: (id: string) => void;
+  openAsso: (id: string | null) => void;
   reset: () => void;
 };
 
-const LINEAR: Step[] = ["intro", "love", "hate", "future", "feel", "results"];
+const LINEAR: Step[] = ["intro", "love", "hate", "future", "feel", "swipe", "results"];
 
 const initialSelections = (): Selections => ({
   love: [],
@@ -63,20 +74,35 @@ function currentCriteria(sel: Selections) {
 export const useGame = create<State>((set, get) => ({
   step: "welcome",
   selections: initialSelections(),
+  ranked: [],
+  swipeIndex: 0,
+  liked: [],
+  passed: [],
+  selectedId: null,
 
   goto: (step) => set({ step }),
 
   toggleChoice: (key, id) =>
     set((state) => {
       const current = state.selections[key];
-      const nextList = current.includes(id)
-        ? current.filter((x) => x !== id)
-        : [...current, id];
+      const nextList = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
       return { selections: { ...state.selections, [key]: nextList } };
     }),
 
   next: () => {
     const st = get();
+    if (st.step === "feel") {
+      // Questionnaire done: rank everything once, then start swiping.
+      const { directs, detestes } = currentCriteria(st.selections);
+      set({
+        step: "swipe",
+        ranked: calculerTousLesScores(directs, detestes),
+        swipeIndex: 0,
+        liked: [],
+        passed: [],
+      });
+      return;
+    }
     const idx = LINEAR.indexOf(st.step);
     if (idx >= 0 && idx + 1 < LINEAR.length) set({ step: LINEAR[idx + 1] });
   },
@@ -108,5 +134,27 @@ export const useGame = create<State>((set, get) => ({
     return calculerTousLesScores(directs, detestes);
   },
 
-  reset: () => set({ step: "intro", selections: initialSelections() }),
+  criteria: () => currentCriteria(get().selections),
+
+  swipe: (id, decision) =>
+    set((s) => ({
+      liked: decision === "like" && !s.liked.includes(id) ? [...s.liked, id] : s.liked,
+      passed: decision === "pass" && !s.passed.includes(id) ? [...s.passed, id] : s.passed,
+      swipeIndex: s.swipeIndex + 1,
+    })),
+
+  addLike: (id) => set((s) => ({ liked: s.liked.includes(id) ? s.liked : [...s.liked, id] })),
+
+  openAsso: (selectedId) => set({ selectedId }),
+
+  reset: () =>
+    set({
+      step: "intro",
+      selections: initialSelections(),
+      ranked: [],
+      swipeIndex: 0,
+      liked: [],
+      passed: [],
+      selectedId: null,
+    }),
 }));

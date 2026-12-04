@@ -11,13 +11,7 @@ export function AppHeader() {
   );
 }
 
-export function Screen({
-  children,
-  keyId,
-}: {
-  children: ReactNode;
-  keyId: string;
-}) {
+export function Screen({ children, keyId }: { children: ReactNode; keyId: string }) {
   return (
     <motion.div
       key={keyId}
@@ -34,7 +28,7 @@ export function Screen({
 
 export function Title({ children }: { children: ReactNode }) {
   return (
-    <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-center text-foreground leading-[1.1] mb-2">
+    <h1 className="font-display font-bold tracking-tight text-3xl sm:text-4xl md:text-5xl text-center text-foreground leading-[1.1] mb-2">
       {children}
     </h1>
   );
@@ -83,11 +77,7 @@ export function NavBar({
           type="button"
           onClick={onNext}
           disabled={nextDisabled}
-          className="rounded-full py-3 px-6 font-semibold text-primary-foreground shadow-[var(--shadow-card)] disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
-          style={{
-            background:
-              "linear-gradient(135deg, oklch(0.78 0.15 40), oklch(0.72 0.16 25))",
-          }}
+          className="rounded-full py-3 px-6 font-semibold text-primary-foreground bg-gradient-sunset shadow-card disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
         >
           {nextLabel} →
         </button>
