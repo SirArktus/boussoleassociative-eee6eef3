@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "En 3 minutes, découvre les associations du Forum de Rezé faites pour toi. Pas d'inscription, juste quelques cartes à choisir.",
+          "En 3 minutes, découvre les associations de Rezé faites pour toi. Pas d'inscription, juste quelques cartes à choisir.",
       },
       {
         property: "og:title",
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "En 3 minutes, découvre les associations du Forum de Rezé faites pour toi. Pas d'inscription, juste quelques cartes à choisir.",
+          "En 3 minutes, découvre les associations de Rezé faites pour toi. Pas d'inscription, juste quelques cartes à choisir.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

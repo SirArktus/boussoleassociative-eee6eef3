@@ -1,15 +1,18 @@
-import { useState } from "react";
-import { ArrowLeft, MapPin, Sparkles } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/game/BrandMark";
 import { useGame } from "@/lib/game-store";
+import { useKeepScroll } from "@/lib/keep-scroll";
 import { allViews, categoryLabels, gradientClass } from "@/lib/asso-display";
+import { AssoIcon, CardLine } from "@/components/game/FicheContent";
 import { cn } from "@/lib/utils";
 
 export function Browse() {
   const openAsso = useGame((s) => s.openAsso);
   const goto = useGame((s) => s.goto);
-  const [category, setCategory] = useState<string | null>(null);
+  const category = useGame((s) => s.category);
+  const setCategory = (c: string | null) => useGame.setState({ category: c });
+  useKeepScroll("browse");
 
   const shown = category ? allViews.filter((v) => v.category.label === category) : allViews;
 
@@ -36,7 +39,7 @@ export function Browse() {
             Toutes les <span className="text-gradient-sunset">associations</span>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Parcours librement le catalogue du Forum. Pas de questions, à toi de fouiner.
+            Parcours librement toutes les associations. Pas de questions, à toi de fouiner.
           </p>
           <div className="mt-6">
             <Button variant="soft" size="lg" onClick={() => goto("love")}>
@@ -81,7 +84,7 @@ export function Browse() {
               <div className={`relative h-28 ${gradientClass(v.category.gradient)}`}>
                 <div className="absolute inset-0 scrim-light" />
                 <div className="absolute bottom-3 left-3 text-5xl drop-shadow-lg">
-                  {v.category.emoji}
+                  <AssoIcon name={v.id} emoji={v.category.emoji} />
                 </div>
               </div>
               <div className="p-5">
@@ -89,13 +92,7 @@ export function Browse() {
                   {v.category.label}
                 </p>
                 <h3 className="mt-1 font-display text-lg font-bold leading-tight">{v.name}</h3>
-                <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{v.tagline}</p>
-                {v.stand && (
-                  <div className="mt-3 flex items-center gap-1 text-xs font-medium text-muted-foreground">
-                    <MapPin className="h-3 w-3" />
-                    Stand {v.stand}
-                  </div>
-                )}
+                <CardLine name={v.id} />
               </div>
             </button>
           ))}

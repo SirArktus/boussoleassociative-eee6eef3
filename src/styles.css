@@ -141,3 +141,20 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+/* Champs de formulaire de la page « Ma fiche ». */
+@layer base {
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-card);
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    color: var(--color-foreground);
+  }
+  .field:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-ring);
+  }
+}

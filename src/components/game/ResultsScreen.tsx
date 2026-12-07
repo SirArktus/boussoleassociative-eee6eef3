@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Heart, MapPin, RotateCcw, Share2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, RotateCcw, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/game/BrandMark";
 import { useGame } from "@/lib/game-store";
 import { gradientClass, getView, rankLabel, type AssoView } from "@/lib/asso-display";
 import { pageUrl, shareText } from "@/lib/share";
+import { useKeepScroll } from "@/lib/keep-scroll";
+import { AssoIcon, CardLine } from "@/components/game/FicheContent";
 
 export function ResultsScreen() {
   const liked = useGame((s) => s.liked);
   const ranked = useGame((s) => s.ranked);
+  useKeepScroll("results");
   const openAsso = useGame((s) => s.openAsso);
   const goto = useGame((s) => s.goto);
   const reset = useGame((s) => s.reset);
@@ -29,7 +32,7 @@ export function ResultsScreen() {
 
   const handleShare = async () => {
     const lines = items.map(
-      (m) => `• ${m.view.name}${m.view.stand ? ` (stand ${m.view.stand})` : ""}`,
+      (m) => `• ${m.view.name}`,
     );
     const text = `J'ai trouvé ${items.length} asso${items.length > 1 ? "s" : ""} qui me ressemble${items.length > 1 ? "nt" : ""} avec La boussole associative :\n\n${lines.join("\n")}\n\nFais ton test ici 👉 ${pageUrl()}`;
     const outcome = await shareText("Mes matchs — La boussole associative", text);
@@ -69,8 +72,7 @@ export function ResultsScreen() {
             Voici ce qui <span className="text-gradient-sunset">te ressemble</span>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Rendez-vous sur leur stand au Forum des associations. Clique sur une fiche pour en
-            savoir plus.
+            Clique sur une fiche pour en savoir plus.
           </p>
         </div>
 
@@ -100,7 +102,7 @@ export function ResultsScreen() {
                     </div>
                   )}
                   <div className="absolute bottom-3 left-3 text-5xl drop-shadow-lg">
-                    {view.category.emoji}
+                    <AssoIcon name={view.id} emoji={view.category.emoji} />
                   </div>
                 </div>
                 <div className="p-5">
@@ -108,13 +110,7 @@ export function ResultsScreen() {
                     {view.category.label}
                   </p>
                   <h3 className="mt-1 font-display text-xl font-bold leading-tight">{view.name}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{view.tagline}</p>
-                  {view.stand && (
-                    <div className="mt-3 flex items-center gap-1 text-xs font-medium text-muted-foreground">
-                      <MapPin className="h-3 w-3" />
-                      Stand {view.stand}
-                    </div>
-                  )}
+                  <CardLine name={view.id} />
                   <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
                     Découvrir
                     <ArrowRight className="h-4 w-4" />

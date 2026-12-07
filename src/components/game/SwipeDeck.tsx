@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import { ArrowRight, Heart, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/game/BrandMark";
@@ -22,13 +22,11 @@ export function SwipeDeck() {
   const remaining = deck.slice(swipeIndex);
   const { directs, detestes } = useMemo(() => criteria(), [criteria]);
 
-  // One analytics log per landing on this screen (same payload as before:
-  // the picked cards, the top 5 and every association's score).
-  const logged = useRef(false);
+  // One anonymous log per landing on this screen: picked cards and top 5.
   useEffect(() => {
-    if (logged.current || ranked.length === 0) return;
-    logged.current = true;
-    logPlaythrough({ selections, fullResults: ranked, top5: ranked.slice(0, 5) });
+    if (useGame.getState().logged || ranked.length === 0) return;
+    useGame.setState({ logged: true });
+    logPlaythrough({ selections, top5: ranked.slice(0, 5) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -98,7 +96,7 @@ export function SwipeDeck() {
             <h2 className="font-display text-3xl font-bold">Tu as tout vu !</h2>
             <p className="mt-3 text-muted-foreground max-w-sm mx-auto">
               {liked.length > 0
-                ? `Tu as matché avec ${liked.length} asso${liked.length > 1 ? "s" : ""}. Retrouve leur stand au Forum des associations.`
+                ? `Tu as matché avec ${liked.length} asso${liked.length > 1 ? "s" : ""}. Ouvre leurs fiches pour les découvrir.`
                 : "Aucun match cette fois — rejoue pour explorer d'autres directions."}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">

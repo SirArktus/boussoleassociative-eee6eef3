@@ -1,8 +1,10 @@
 import { motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
-import { Heart, Info, MapPin, X } from "lucide-react";
+import { Heart, Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { gradientClass, rankLabel, type AssoView } from "@/lib/asso-display";
+import { motsCles, useFiche } from "@/lib/fiches";
+import { AssoIcon } from "@/components/game/FicheContent";
 
 interface SwipeCardProps {
   view: AssoView;
@@ -27,6 +29,7 @@ export function SwipeCard({
   zIndex,
   offset,
 }: SwipeCardProps) {
+  const fiche = useFiche(view.id);
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 0, 200], [-18, 0, 18]);
   const likeOpacity = useTransform(x, [40, 140], [0, 1]);
@@ -70,7 +73,7 @@ export function SwipeCard({
           </span>
         </div>
         <div className="absolute bottom-3 left-4 text-5xl drop-shadow-lg">
-          {view.category.emoji}
+          <AssoIcon name={view.id} emoji={view.category.emoji} />
         </div>
 
         {/* Swipe overlays */}
@@ -96,23 +99,19 @@ export function SwipeCard({
       <div className="p-5 sm:p-6 flex flex-col h-[calc(100%-9rem)]">
         <div>
           <h3 className="font-display text-2xl font-bold leading-tight">{view.name}</h3>
-          <p className="mt-1 text-muted-foreground text-sm">{view.tagline}</p>
+          <p className="mt-1 text-muted-foreground text-sm line-clamp-2">
+            {fiche?.accroche}
+          </p>
         </div>
 
-        {view.stand && (
-          <div className="mt-3 inline-flex items-center gap-1.5 self-start rounded-full bg-muted px-3 py-1 text-xs font-semibold text-foreground">
-            <MapPin className="h-3.5 w-3.5" />
-            Stand {view.stand}
-          </div>
-        )}
 
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {view.highlights.slice(0, 4).map((h) => (
+          {motsCles(fiche).map((m) => (
             <span
-              key={h.criterion}
+              key={m}
               className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium"
             >
-              {h.label}
+              {m}
             </span>
           ))}
         </div>

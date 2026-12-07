@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { useGame, type PickKey, type Step } from "@/lib/game-store";
+import { loadFiches } from "@/lib/fiches";
 import { cardsLove, cardsHate, cardsFuture, cardsFeel, type Card } from "@/lib/game-data";
 import { Screen, Title, Sub, NavBar, AppHeader } from "@/components/game/Screen";
 import { CardGrid } from "@/components/game/CardGrid";
@@ -15,6 +16,10 @@ const FULL_PAGE: Step[] = ["swipe", "results", "browse"];
 
 export function GameApp() {
   const step = useGame((s) => s.step);
+  useEffect(() => {
+    useGame.persist?.rehydrate();
+    loadFiches();
+  }, []);
   return (
     <main className="min-h-screen flex items-start justify-center">
       {step !== "welcome" && !FULL_PAGE.includes(step) && <AppHeader />}

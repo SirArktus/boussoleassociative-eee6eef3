@@ -37,3 +37,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Contient les mails et telephones des associations : ne pas publier (depot public).
+supabase/seed_fiches_enrichies.sql

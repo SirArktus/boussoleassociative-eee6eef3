@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Facebook, Globe, Heart, Instagram, MapPin, Share2, Sparkles, X } from "lucide-react";
+import { Facebook, Globe, Heart, Instagram, Share2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useGame, SWIPE_DECK_SIZE } from "@/lib/game-store";
 import { gradientClass, getView } from "@/lib/asso-display";
 import { pageUrl, shareText } from "@/lib/share";
+import { motsCles, useFiche, useLogo, usePhoto } from "@/lib/fiches";
+import { AssoIcon, FicheContent } from "@/components/game/FicheContent";
 
 export function AssoDetailSheet() {
   const selectedId = useGame((s) => s.selectedId);
@@ -15,6 +17,9 @@ export function AssoDetailSheet() {
   const [note, setNote] = useState<string | null>(null);
 
   const view = getView(selectedId);
+  const fiche = useFiche(view?.id);
+  const photo = usePhoto(view?.id);
+  const logo = useLogo(view?.id ?? "");
   const isLiked = view ? liked.includes(view.id) : false;
 
   // Escape closes the sheet.
@@ -29,7 +34,7 @@ export function AssoDetailSheet() {
 
   const handleShare = async () => {
     if (!view) return;
-    const text = `Découvre ${view.name} (${view.category.label})${view.stand ? ` — stand ${view.stand} au Forum des associations` : ""}, trouvé avec La boussole associative.\n\n👉 ${pageUrl()}`;
+    const text = `Découvre ${view.name} (${view.category.label}), trouvé avec La boussole associative.\n\n👉 ${pageUrl()}`;
     const outcome = await shareText(`${view.name} — La boussole associative`, text);
     if (outcome === "whatsapp") {
       setNote("WhatsApp s'ouvre dans un nouvel onglet.");
@@ -83,7 +88,10 @@ export function AssoDetailSheet() {
           >
             {/* Hero */}
             <div className={`relative h-52 ${gradientClass(view.category.gradient)}`}>
-              <div className="absolute inset-0 scrim-strong" />
+              {photo && (
+                <img src={photo} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              )}
+              {!photo && <div className="absolute inset-0 scrim-strong" />}
               <button
                 type="button"
                 onClick={() => openAsso(null)}
@@ -95,9 +103,11 @@ export function AssoDetailSheet() {
               <span className="absolute top-5 left-5 rounded-full bg-card/95 backdrop-blur px-3 py-1.5 text-xs font-semibold shadow-soft">
                 {view.category.label}
               </span>
-              <div className="absolute bottom-4 left-6 text-7xl drop-shadow-2xl">
-                {view.category.emoji}
-              </div>
+              {(!photo || logo) && (
+                <div className="absolute bottom-4 left-6 text-7xl drop-shadow-2xl">
+                  <AssoIcon name={view.id} emoji={view.category.emoji} />
+                </div>
+              )}
             </div>
 
             <div className="p-6 sm:p-8 space-y-8">
@@ -105,61 +115,25 @@ export function AssoDetailSheet() {
                 <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
                   {view.name}
                 </h2>
-                <p className="mt-2 text-lg text-muted-foreground">{view.tagline}</p>
-              </header>
-
-              {view.stand && (
-                <div className="rounded-2xl bg-gradient-sunset-soft border border-border/40 p-5 flex items-center gap-4">
-                  <div className="h-12 w-12 rounded-full bg-gradient-sunset grid place-items-center text-primary-foreground shadow-glow">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Au Forum des associations
-                    </p>
-                    <p className="font-display text-2xl font-bold">Stand {view.stand}</p>
-                  </div>
-                </div>
-              )}
-
-              <section>
-                <h3 className="font-display text-xl font-bold mb-4 flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-primary" />
-                  Ce qu'on y vit
-                </h3>
-                <ul className="space-y-3">
-                  {view.highlights.map((h) => (
-                    <li key={h.criterion}>
-                      <div className="flex items-center justify-between text-sm font-medium">
-                        <span>{h.label}</span>
-                        <span className="text-muted-foreground">{h.score}/5</span>
-                      </div>
-                      <div className="mt-1.5 h-2 rounded-full bg-muted overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-sunset"
-                          style={{ width: `${Math.max(0, Math.min(5, h.score)) * 20}%` }}
-                        />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              {view.cautions.length > 0 && (
-                <section>
-                  <h3 className="font-display text-xl font-bold mb-3">À savoir</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {view.cautions.map((c) => (
+                {fiche?.accroche && (
+                  <p className="mt-2 text-lg text-muted-foreground">{fiche.accroche}</p>
+                )}
+                {motsCles(fiche).length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {motsCles(fiche).map((m) => (
                       <span
-                        key={c}
-                        className="rounded-lg bg-card border border-border px-3 py-1.5 text-sm"
+                        key={m}
+                        className="rounded-lg bg-card border border-border px-3 py-1.5 text-sm font-medium"
                       >
-                        {c}
+                        {m}
                       </span>
                     ))}
                   </div>
-                </section>
-              )}
+                )}
+              </header>
+
+              {fiche && <FicheContent fiche={fiche} />}
+
 
               {links.length > 0 && (
                 <section>

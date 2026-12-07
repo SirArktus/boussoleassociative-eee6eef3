@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 import {
   cardsLove,
   cardsHate,
@@ -10,6 +11,7 @@ import {
   type Criterion,
   type Result,
 } from "@/lib/game-data";
+import { logChoice } from "@/lib/analytics";
 
 export type Step =
   "welcome" | "intro" | "love" | "hate" | "future" | "feel" | "swipe" | "results" | "browse";
@@ -32,6 +34,11 @@ type State = {
   passed: string[];
   /** Association whose detail sheet is open. */
   selectedId: string | null;
+  /** Où la personne en était : filtre du catalogue et hauteur de page par écran. */
+  category: string | null;
+  scrolls: Partial<Record<Step, number>>;
+  /** La partie en cours est déjà dans l'historique. */
+  logged: boolean;
   goto: (s: Step) => void;
   toggleChoice: (key: PickKey, id: string) => void;
   next: () => void;
@@ -71,90 +78,116 @@ function currentCriteria(sel: Selections) {
   return { directs, detestes };
 }
 
-export const useGame = create<State>((set, get) => ({
-  step: "welcome",
-  selections: initialSelections(),
-  ranked: [],
-  swipeIndex: 0,
-  liked: [],
-  passed: [],
-  selectedId: null,
-
-  goto: (step) => set({ step }),
-
-  toggleChoice: (key, id) =>
-    set((state) => {
-      const current = state.selections[key];
-      const nextList = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
-      return { selections: { ...state.selections, [key]: nextList } };
-    }),
-
-  next: () => {
-    const st = get();
-    if (st.step === "feel") {
-      // Questionnaire done: rank everything once, then start swiping.
-      const { directs, detestes } = currentCriteria(st.selections);
-      set({
-        step: "swipe",
-        ranked: calculerTousLesScores(directs, detestes),
-        swipeIndex: 0,
-        liked: [],
-        passed: [],
-      });
-      return;
-    }
-    const idx = LINEAR.indexOf(st.step);
-    if (idx >= 0 && idx + 1 < LINEAR.length) set({ step: LINEAR[idx + 1] });
-  },
-
-  prev: () => {
-    const st = get();
-    if (st.step === "intro") {
-      set({ step: "welcome" });
-      return;
-    }
-    const idx = LINEAR.indexOf(st.step);
-    if (idx > 0) set({ step: LINEAR[idx - 1] });
-  },
-
-  hasCurrentSelection: () => {
-    const st = get();
-    const key = st.step as PickKey;
-    if (key in st.selections) return st.selections[key].length > 0;
-    return true;
-  },
-
-  results: () => {
-    const { directs, detestes } = currentCriteria(get().selections);
-    return calculerScores(directs, detestes, 5);
-  },
-
-  fullResults: () => {
-    const { directs, detestes } = currentCriteria(get().selections);
-    return calculerTousLesScores(directs, detestes);
-  },
-
-  criteria: () => currentCriteria(get().selections),
-
-  swipe: (id, decision) =>
-    set((s) => ({
-      liked: decision === "like" && !s.liked.includes(id) ? [...s.liked, id] : s.liked,
-      passed: decision === "pass" && !s.passed.includes(id) ? [...s.passed, id] : s.passed,
-      swipeIndex: s.swipeIndex + 1,
-    })),
-
-  addLike: (id) => set((s) => ({ liked: s.liked.includes(id) ? s.liked : [...s.liked, id] })),
-
-  openAsso: (selectedId) => set({ selectedId }),
-
-  reset: () =>
-    set({
-      step: "intro",
+// La place de la personne est gardée tant que l'onglet reste ouvert, même après
+// un rechargement. Relue dans GameApp (après l'affichage, à cause du rendu serveur).
+export const useGame = create<State>()(
+  persist(
+    (set, get) => ({
+      step: "welcome",
       selections: initialSelections(),
       ranked: [],
       swipeIndex: 0,
       liked: [],
       passed: [],
       selectedId: null,
+      category: null,
+      scrolls: {},
+      logged: false,
+
+      goto: (step) => set({ step }),
+
+      toggleChoice: (key, id) =>
+        set((state) => {
+          const current = state.selections[key];
+          const nextList = current.includes(id)
+            ? current.filter((x) => x !== id)
+            : [...current, id];
+          return { selections: { ...state.selections, [key]: nextList } };
+        }),
+
+      next: () => {
+        const st = get();
+        if (st.step === "feel") {
+          // Questionnaire done: rank everything once, then start swiping.
+          const { directs, detestes } = currentCriteria(st.selections);
+          set({
+            step: "swipe",
+            ranked: calculerTousLesScores(directs, detestes),
+            swipeIndex: 0,
+            liked: [],
+            passed: [],
+            logged: false,
+            scrolls: { ...st.scrolls, results: 0 },
+          });
+          return;
+        }
+        const idx = LINEAR.indexOf(st.step);
+        if (idx >= 0 && idx + 1 < LINEAR.length) set({ step: LINEAR[idx + 1] });
+      },
+
+      prev: () => {
+        const st = get();
+        if (st.step === "intro") {
+          set({ step: "welcome" });
+          return;
+        }
+        const idx = LINEAR.indexOf(st.step);
+        if (idx > 0) set({ step: LINEAR[idx - 1] });
+      },
+
+      hasCurrentSelection: () => {
+        const st = get();
+        const key = st.step as PickKey;
+        if (key in st.selections) return st.selections[key].length > 0;
+        return true;
+      },
+
+      results: () => {
+        const { directs, detestes } = currentCriteria(get().selections);
+        return calculerScores(directs, detestes, 5);
+      },
+
+      fullResults: () => {
+        const { directs, detestes } = currentCriteria(get().selections);
+        return calculerTousLesScores(directs, detestes);
+      },
+
+      criteria: () => currentCriteria(get().selections),
+
+      swipe: (id, decision) => {
+        logChoice(id, decision);
+        set((s) => ({
+          liked: decision === "like" && !s.liked.includes(id) ? [...s.liked, id] : s.liked,
+          passed: decision === "pass" && !s.passed.includes(id) ? [...s.passed, id] : s.passed,
+          swipeIndex: s.swipeIndex + 1,
+        }));
+      },
+
+      addLike: (id) => {
+        if (!get().liked.includes(id)) logChoice(id, "like");
+        set((s) => ({ liked: s.liked.includes(id) ? s.liked : [...s.liked, id] }));
+      },
+
+      openAsso: (selectedId) => set({ selectedId }),
+
+      reset: () =>
+        set({
+          step: "intro",
+          selections: initialSelections(),
+          ranked: [],
+          swipeIndex: 0,
+          liked: [],
+          passed: [],
+          selectedId: null,
+          category: null,
+          scrolls: {},
+          logged: false,
+        }),
     }),
-}));
+    {
+      name: "boussole-place",
+      storage: createJSONStorage(() => sessionStorage),
+      skipHydration: true,
+    },
+  ),
+);
