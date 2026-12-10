@@ -25,7 +25,16 @@ export type Criterion =
   | "fun"
   | "gratitude"
   | "energie"
-  | "emu";
+  | "emu"
+  // Un point par réponse de « Dans un an » et « Les réunions » : pas encore de
+  // notes par association (neutre au classement tant qu'elles ne sont pas faites).
+  | "reunions"
+  | "salle"
+  | "amis"
+  | "evenement"
+  | "mains"
+  | "difference"
+  | "apprendre";
 
 export type Association = {
   nom: string;
@@ -58,7 +67,7 @@ export const cardsLove: Card[] = [
 
 // Écran 4 — Je déteste… (critères inversés)
 export const cardsHate: Card[] = [
-  { id: "hate-patience", label: "Les réunions", emoji: "🗓️", criterion: "patience" },
+  { id: "hate-reunions", label: "Les réunions", emoji: "🗓️", criterion: "reunions" },
   { id: "hate-lire", label: "Lire", emoji: "📚", criterion: "lire" },
   { id: "hate-transpirer", label: "Transpirer", emoji: "💦", criterion: "transpirer" },
   { id: "hate-parler", label: "Parler en public", emoji: "🎤", criterion: "parler" },
@@ -68,12 +77,12 @@ export const cardsHate: Card[] = [
 
 // Écran 5 — Dans un an, j'aimerais…
 export const cardsFuture: Card[] = [
-  { id: "fut-confiance", label: "Avoir parlé devant une salle", emoji: "🎤", criterion: "confiance" },
-  { id: "fut-amis", label: "Avoir de vrais nouveaux amis", emoji: "🤝", criterion: "rencontrer" },
-  { id: "fut-orga", label: "Avoir participé à un événement marquant", emoji: "🌍", criterion: "orga" },
-  { id: "fut-creer", label: "Avoir créé quelque chose de mes mains", emoji: "🛠", criterion: "creer" },
-  { id: "fut-utile", label: "Avoir fait une différence concrète", emoji: "🌱", criterion: "utile" },
-  { id: "fut-apprendre", label: "Avoir appris un truc que je ne savais pas faire", emoji: "🎹", criterion: "comprendre" },
+  { id: "fut-salle", label: "Avoir parlé devant une salle", emoji: "🎤", criterion: "salle" },
+  { id: "fut-amis", label: "Avoir de vrais nouveaux amis", emoji: "🤝", criterion: "amis" },
+  { id: "fut-evenement", label: "Avoir participé à un événement marquant", emoji: "🌍", criterion: "evenement" },
+  { id: "fut-mains", label: "Avoir créé quelque chose de mes mains", emoji: "🛠", criterion: "mains" },
+  { id: "fut-difference", label: "Avoir fait une différence concrète", emoji: "🌱", criterion: "difference" },
+  { id: "fut-apprendre", label: "Avoir appris un truc que je ne savais pas faire", emoji: "🎹", criterion: "apprendre" },
 ];
 
 // Écran 6 — À la fin d'une activité, je veux ressentir…
@@ -105,8 +114,8 @@ export const questionPublic = {
   options: [
     { id: "pub-enfants", label: "Enfants (jusqu'à 10 ans)" },
     { id: "pub-ados", label: "Ados (11 à 17 ans)" },
-    { id: "pub-jeunes", label: "Jeunes adultes (18 à 35 ans)" },
-    { id: "pub-adultes", label: "Grands adultes (35 à 64 ans)" },
+    { id: "pub-jeunes", label: "Jeunes adultes (18 à 34 ans)" },
+    { id: "pub-adultes", label: "Adultes (35 à 64 ans)" },
     { id: "pub-seniors", label: "Seniors (65 ans et plus)" },
     { id: "pub-fragiles", label: "Personnes fragiles" },
     { id: "pub-voisins", label: "Mes voisins" },
@@ -128,7 +137,7 @@ export const questionAmbiance = {
 
 // Seuls les critères qu'une carte peut sélectionner : un critère sans carte
 // serait compté « non choisi » pour tout le monde et fausserait le classement
-// (performer, force, art, cardio et records n'ont plus de carte).
+// (performer, force, art, cardio, records, confiance et orga n'ont plus de carte).
 export const CRITERES_DIRECTS: Criterion[] = [
   "rencontrer",
   "utile",
@@ -136,8 +145,12 @@ export const CRITERES_DIRECTS: Criterion[] = [
   "creer",
   "amuser",
   "comprendre",
-  "confiance",
-  "orga",
+  "salle",
+  "amis",
+  "evenement",
+  "mains",
+  "difference",
+  "apprendre",
   "fierte",
   "serenite",
   "fun",
@@ -147,7 +160,7 @@ export const CRITERES_DIRECTS: Criterion[] = [
 ];
 
 export const CRITERES_INVERSES: Criterion[] = [
-  "patience",
+  "reunions",
   "lire",
   "transpirer",
   "parler",
