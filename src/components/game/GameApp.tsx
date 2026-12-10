@@ -2,9 +2,20 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { useGame, type PickKey, type Step } from "@/lib/game-store";
 import { loadFiches } from "@/lib/fiches";
-import { cardsLove, cardsHate, cardsFuture, cardsFeel, type Card } from "@/lib/game-data";
+import {
+  cardsLove,
+  cardsHate,
+  cardsFuture,
+  cardsFeel,
+  questionDispo,
+  questionPublic,
+  questionAmbiance,
+  type Card,
+  type Option,
+} from "@/lib/game-data";
 import { Screen, Title, Sub, NavBar, AppHeader } from "@/components/game/Screen";
 import { CardGrid } from "@/components/game/CardGrid";
+import { OptionList } from "@/components/game/OptionList";
 import { Compass } from "@/components/game/Compass";
 import { SwipeDeck } from "@/components/game/SwipeDeck";
 import { ResultsScreen } from "@/components/game/ResultsScreen";
@@ -30,7 +41,15 @@ export function GameApp() {
           <PickScreen key="love" stepKey="love" title="J'adore…" cards={cardsLove} />
         )}
         {step === "hate" && (
-          <PickScreen key="hate" stepKey="hate" title="Je déteste…" cards={cardsHate} />
+          <PickScreen key="hate" stepKey="hate" title="Ça, très peu pour moi…" cards={cardsHate} />
+        )}
+        {step === "dispo" && (
+          <OptionScreen
+            key="dispo"
+            stepKey="dispo"
+            title={questionDispo.title}
+            options={questionDispo.options}
+          />
         )}
         {step === "future" && (
           <PickScreen
@@ -40,11 +59,28 @@ export function GameApp() {
             cards={cardsFuture}
           />
         )}
+        {step === "public" && (
+          <OptionScreen
+            key="public"
+            stepKey="public"
+            title={questionPublic.title}
+            options={questionPublic.options}
+            twoColumns
+          />
+        )}
+        {step === "ambiance" && (
+          <OptionScreen
+            key="ambiance"
+            stepKey="ambiance"
+            title={questionAmbiance.title}
+            options={questionAmbiance.options}
+          />
+        )}
         {step === "feel" && (
           <PickScreen
             key="feel"
             stepKey="feel"
-            title="À la fin d'une activité, je veux ressentir…"
+            title="En rentrant chez moi, j'aimerais ressentir…"
             cards={cardsFeel}
           />
         )}
@@ -152,6 +188,46 @@ function PickScreen({ stepKey, title, cards }: { stepKey: PickKey; title: string
         nextDisabled={selectedIds.length === 0}
         nextLabel={stepKey === "feel" ? "Voir mes associations" : "Suivant"}
       />
+    </Screen>
+  );
+}
+
+// Question à choix multiples en liste. Elle peut être passée : ces réponses ne
+// comptent pas (encore) dans le classement.
+function OptionScreen({
+  stepKey,
+  title,
+  options,
+  twoColumns = false,
+}: {
+  stepKey: PickKey;
+  title: string;
+  options: Option[];
+  twoColumns?: boolean;
+}) {
+  const toggleChoice = useGame((s) => s.toggleChoice);
+  const next = useGame((s) => s.next);
+  const prev = useGame((s) => s.prev);
+  const selectedIds = useGame((s) => s.selections[stepKey]);
+  return (
+    <Screen keyId={stepKey}>
+      <Title>{title}</Title>
+      <p className="text-sm text-muted-foreground/80 mt-2">Je peux choisir plusieurs réponses.</p>
+      <div className="h-3" />
+      <OptionList
+        options={options}
+        selectedIds={selectedIds}
+        onPick={(o) => toggleChoice(stepKey, o.id)}
+        twoColumns={twoColumns}
+      />
+      <NavBar onPrev={prev} onNext={next} nextDisabled={selectedIds.length === 0} />
+      <button
+        type="button"
+        onClick={next}
+        className="mt-3 text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 py-1"
+      >
+        Passer cette question
+      </button>
     </Screen>
   );
 }

@@ -54,12 +54,11 @@ export const cardsLove: Card[] = [
   { id: "love-creer", label: "Créer", emoji: "🎨", criterion: "creer" },
   { id: "love-amuser", label: "M'amuser", emoji: "🎉", criterion: "amuser" },
   { id: "love-comprendre", label: "Comprendre", emoji: "🔍", criterion: "comprendre" },
-  { id: "love-performer", label: "Performer", emoji: "🏆", criterion: "performer" },
 ];
 
 // Écran 4 — Je déteste… (critères inversés)
 export const cardsHate: Card[] = [
-  { id: "hate-patience", label: "Attendre", emoji: "⏳", criterion: "patience" },
+  { id: "hate-patience", label: "Les réunions", emoji: "🗓️", criterion: "patience" },
   { id: "hate-lire", label: "Lire", emoji: "📚", criterion: "lire" },
   { id: "hate-transpirer", label: "Transpirer", emoji: "💦", criterion: "transpirer" },
   { id: "hate-parler", label: "Parler en public", emoji: "🎤", criterion: "parler" },
@@ -69,25 +68,67 @@ export const cardsHate: Card[] = [
 
 // Écran 5 — Dans un an, j'aimerais…
 export const cardsFuture: Card[] = [
-  { id: "fut-confiance", label: "Parler devant 100 personnes", emoji: "🗣️", criterion: "confiance" },
-  { id: "fut-force", label: "Me défendre", emoji: "🥋", criterion: "force" },
-  { id: "fut-art", label: "Jouer une musique", emoji: "🎸", criterion: "art" },
-  { id: "fut-orga", label: "Organiser un événement", emoji: "📅", criterion: "orga" },
-  { id: "fut-cardio", label: "Faire 50 km à vélo", emoji: "🚴", criterion: "cardio" },
-  { id: "fut-amis", label: "Me faire de vrais amis", emoji: "💛", criterion: "rencontrer" },
-  { id: "fut-records", label: "Battre des records", emoji: "⏱️", criterion: "records" },
+  { id: "fut-confiance", label: "Avoir parlé devant une salle", emoji: "🎤", criterion: "confiance" },
+  { id: "fut-amis", label: "Avoir de vrais nouveaux amis", emoji: "🤝", criterion: "rencontrer" },
+  { id: "fut-orga", label: "Avoir participé à un événement marquant", emoji: "🌍", criterion: "orga" },
+  { id: "fut-creer", label: "Avoir créé quelque chose de mes mains", emoji: "🛠", criterion: "creer" },
+  { id: "fut-utile", label: "Avoir fait une différence concrète", emoji: "🌱", criterion: "utile" },
+  { id: "fut-apprendre", label: "Avoir appris un truc que je ne savais pas faire", emoji: "🎹", criterion: "comprendre" },
 ];
 
 // Écran 6 — À la fin d'une activité, je veux ressentir…
 export const cardsFeel: Card[] = [
   { id: "feel-fierte", label: "De la fierté", emoji: "🌟", criterion: "fierte" },
   { id: "feel-serenite", label: "De la sérénité", emoji: "🍃", criterion: "serenite" },
-  { id: "feel-fun", label: "Du fun", emoji: "😄", criterion: "fun" },
+  { id: "feel-fun", label: "Du plaisir", emoji: "😄", criterion: "fun" },
   { id: "feel-gratitude", label: "De la gratitude", emoji: "🙏", criterion: "gratitude" },
   { id: "feel-energie", label: "De l'énergie", emoji: "⚡", criterion: "energie" },
   { id: "feel-emu", label: "D'être ému", emoji: "🥹", criterion: "emu" },
 ];
 
+export type Option = { id: string; label: string; hint?: string };
+
+// Questions à choix multiples qui ne comptent pas (encore) dans le classement :
+// les associations n'ont pas encore les champs correspondants. Les réponses sont
+// gardées dans l'état du jeu et dans l'historique anonyme.
+export const questionDispo = {
+  title: "Quand peut-on compter sur toi ?",
+  options: [
+    { id: "dispo-jour", label: "En semaine, en journée" },
+    { id: "dispo-soir", label: "En semaine, en soirée", hint: "après le boulot, avant la série" },
+    { id: "dispo-weekend", label: "Le week-end" },
+  ] as Option[],
+};
+
+export const questionPublic = {
+  title: "Pour qui as-tu envie d'agir ?",
+  options: [
+    { id: "pub-enfants", label: "Enfants (jusqu'à 10 ans)" },
+    { id: "pub-ados", label: "Ados (11 à 17 ans)" },
+    { id: "pub-jeunes", label: "Jeunes adultes (18 à 35 ans)" },
+    { id: "pub-adultes", label: "Grands adultes (35 à 64 ans)" },
+    { id: "pub-seniors", label: "Seniors (65 ans et plus)" },
+    { id: "pub-fragiles", label: "Personnes fragiles" },
+    { id: "pub-voisins", label: "Mes voisins" },
+    { id: "pub-nature", label: "La nature et les animaux" },
+  ] as Option[],
+};
+
+export const questionAmbiance = {
+  title: "Quelle ambiance te donne envie de revenir ?",
+  options: [
+    { id: "amb-conviviale", label: "Conviviale et festive", hint: "on reste toujours un peu après" },
+    { id: "amb-calme", label: "Calme et posée" },
+    { id: "amb-serieuse", label: "Sérieuse et organisée" },
+    { id: "amb-familiale", label: "Familiale", hint: "tout le monde se connaît" },
+    { id: "amb-creative", label: "Créative", hint: "on essaie des choses" },
+    { id: "amb-militante", label: "Militante", hint: "on veut que ça bouge" },
+  ] as Option[],
+};
+
+// Seuls les critères qu'une carte peut sélectionner : un critère sans carte
+// serait compté « non choisi » pour tout le monde et fausserait le classement
+// (performer, force, art, cardio et records n'ont plus de carte).
 export const CRITERES_DIRECTS: Criterion[] = [
   "rencontrer",
   "utile",
@@ -95,13 +136,8 @@ export const CRITERES_DIRECTS: Criterion[] = [
   "creer",
   "amuser",
   "comprendre",
-  "performer",
   "confiance",
-  "force",
-  "art",
   "orga",
-  "cardio",
-  "records",
   "fierte",
   "serenite",
   "fun",
