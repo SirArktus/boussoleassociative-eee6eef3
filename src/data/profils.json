@@ -1,0 +1,2458 @@
+{
+ "Académie de billard": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Association Laïque Ouche-Dinier (ALOD)": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 2,
+   "difference": 2,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "Amicale Laïque Houssais Chêne-Creux (ALHCC)": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 2,
+   "difference": 2,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "Amicale Laïque Pont-Rousseau (AEPR)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 2,
+   "difference": 2,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "Arc à danse": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 3,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "ASBR": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 1,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "ASBR Cross athlétisme": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-serieuse",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 0,
+   "reunions": 1
+  }
+ },
+ "Association de capoeira pernambuco - Capoeira Dende": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "Atlantique Rezé Handball (ARHB)": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-seniors",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Basket Club Rezé (BCR)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Centre Nautique Sèvre et Loire (CNSL)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Cercle Saint-Paul gymnastique": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 1,
+   "difference": 0,
+   "apprendre": 0,
+   "reunions": 1
+  }
+ },
+ "Danse twirl Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "Football Club Rezé (FC Rezé)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-seniors",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Gym Santé Loisir Rezéenne (GSLR)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-seniors"
+  ],
+  "ambiance": [
+   "amb-calme"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 0,
+   "reunions": 1
+  }
+ },
+ "Harmonie du corps par les arts énergétiques taoïstes (HARM'TAO)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "Kdanse Fit": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-calme",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 1,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "La Flèche Ragonnaise": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Les danses du dimanche": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 1,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "Palet club rezéen": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 0,
+   "reunions": 1
+  }
+ },
+ "Pro Vie Dense": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-calme",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 3,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Respire": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes",
+   "pub-seniors"
+  ],
+  "ambiance": [
+   "amb-calme"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "Rezé Basket 44 (RB44)": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Rezé échecs": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Rezé GRS": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "Rezé Olympique Patinage (ROP)": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes",
+   "pub-seniors"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "Rezé Squash": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 0,
+   "reunions": 1
+  }
+ },
+ "Rezé Tennis de Table": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Rezé XIII": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 0,
+   "reunions": 1
+  }
+ },
+ "Rez'In Roc": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Roller Sport Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 0,
+   "reunions": 1
+  }
+ },
+ "Souffle et vie": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-calme"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "Source équilibre 44": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Swin-Golf de Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 0,
+   "reunions": 1
+  }
+ },
+ "Union Cycliste Pédale Rezéenne (UCPR)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-fragiles",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 1
+  }
+ },
+ "Voir avec les mains": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 3,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Accompagnement à l'écriture de soi": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 5,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 1
+  }
+ },
+ "Allez hop on médite !": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-calme"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "Arpej-Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-ados"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 2,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Chorale Un chœur des cœurs": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 1
+  }
+ },
+ "Association de Yoga de Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "Association des Modélistes Nantais et Rezéens (AMNR)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 4,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 2
+  }
+ },
+ "Association des Peintres Amateurs de Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 5,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 1
+  }
+ },
+ "Atelier Nid de poules": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 5,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "Bavette des bikers de l'Ouest (BBO)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "Bridge Club Rezéen": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "CEPAL Rezé Centre": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 1,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Chorale Ritournelle de Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 1
+  }
+ },
+ "CSC Château": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 3,
+   "mains": 2,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "CSC Jaunais-Blordière": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 3,
+   "mains": 2,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "CSC Loire-et-Seil": {
+  "dispo": [],
+  "public": [
+   "pub-seniors",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 3,
+   "mains": 2,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "CSC Ragon": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 3,
+   "mains": 2,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Échappée belle au cœur des trois moulins": {
+  "dispo": [],
+  "public": [
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 3,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "Fée Reliance": {
+  "dispo": [],
+  "public": [
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-calme"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "Groupe d'anciens de La Houssais": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 1
+  }
+ },
+ "L'atelier menuisière": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 4,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "Le champ de coquelicots": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-creative",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 3,
+   "difference": 2,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "Le Champ des Possibles": {
+  "dispo": [],
+  "public": [
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-familiale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 3,
+   "difference": 2,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Loisirs Solidarité Retraités de Loire-Atlantique": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 1,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "Ludothèque La malle à jouer": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 2,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "Miss Récup & Recycle": {
+  "dispo": [],
+  "public": [
+   "pub-jeunes",
+   "pub-fragiles",
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-creative",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 3,
+   "difference": 2,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "Rezé Loisirs Accueil": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 2,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "Rezé Seniors": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-seniors",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 1,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "Scouts et Guides de France": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-ados",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 5,
+   "evenement": 4,
+   "mains": 3,
+   "difference": 4,
+   "apprendre": 3,
+   "reunions": 4
+  }
+ },
+ "Team Troc": {
+  "dispo": [],
+  "public": [
+   "pub-voisins"
+  ],
+  "ambiance": [],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 2,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "Vertical": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-ados",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 3,
+   "mains": 3,
+   "difference": 3,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Yoga du son et créativité": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 3,
+   "evenement": 1,
+   "mains": 3,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "Accompagnement scolaire à Rezé (ASCOR)": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-ados",
+   "pub-adultes",
+   "pub-fragiles"
+  ],
+  "ambiance": [],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 4,
+   "reunions": 2
+  }
+ },
+ "Association amicale rezéenne Cool musique": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 3,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 2
+  }
+ },
+ "Association d'informatique et de robotique rezéenne (AIR2)": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-ados",
+   "pub-jeunes",
+   "pub-adultes",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 4,
+   "difference": 1,
+   "apprendre": 4,
+   "reunions": 2
+  }
+ },
+ "Chœur Zingarelle": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 5,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 5,
+   "reunions": 1
+  }
+ },
+ "Chorale de Trentemoult": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 5,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 1
+  }
+ },
+ "Compagnie pour les arts visuels illimités à Rezé (CAVIAR)": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-creative",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 5,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 2
+  }
+ },
+ "Grandir d'un monde à l'autre": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 4,
+   "apprendre": 4,
+   "reunions": 2
+  }
+ },
+ "Kentellou an noz": {
+  "dispo": [],
+  "public": [
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "La comédie Mi-Sèvre Mi-Raisin": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 5,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 4,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "La Soufflerie": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-calme",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 4,
+   "difference": 2,
+   "apprendre": 4,
+   "reunions": 3
+  }
+ },
+ "Le trio des voix": {
+  "dispo": [],
+  "public": [],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 1
+  }
+ },
+ "Les amis de Monstudio.TV": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 4,
+   "difference": 2,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Les Roussipotes": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 3,
+   "mains": 3,
+   "difference": 2,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "New's fanfare": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 2,
+   "difference": 0,
+   "apprendre": 4,
+   "reunions": 2
+  }
+ },
+ "Rezé Histoire": {
+  "dispo": [],
+  "public": [],
+  "ambiance": [
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 1,
+   "apprendre": 5,
+   "reunions": 2
+  }
+ },
+ "Soba Sana": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-ados",
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 4,
+   "difference": 0,
+   "apprendre": 5,
+   "reunions": 1
+  }
+ },
+ "Théâtre des Roussipontains": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 5,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 4,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Tourisme et loisirs": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 0,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "Transe'N'Danses": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 1,
+   "mains": 3,
+   "difference": 0,
+   "apprendre": 3,
+   "reunions": 1
+  }
+ },
+ "Union Nationale des Combattants - Section Rezé (UNC)": {
+  "dispo": [],
+  "public": [],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 1,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "AMAP Les Fanes de Ragon": {
+  "dispo": [],
+  "public": [
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "AMAP Rezé Saint-Paul": {
+  "dispo": [],
+  "public": [
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "AMAP RUze": {
+  "dispo": [],
+  "public": [
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 3,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "Benenova Nantes": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Collectif des Citoyens Exposés au Trafic Aérien (COCETA)": {
+  "dispo": [],
+  "public": [
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 4,
+   "reunions": 3
+  }
+ },
+ "Décoilfton job": {
+  "dispo": [],
+  "public": [
+   "pub-jeunes",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-creative",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 3,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Édit de Nantes Habitat Jeunes": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-ados",
+   "pub-jeunes",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "France Bénévolat 44": {
+  "dispo": [],
+  "public": [],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Jeune Chambre Économique": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-ados",
+   "pub-jeunes"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-serieuse",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 5,
+   "amis": 5,
+   "evenement": 5,
+   "mains": 3,
+   "difference": 4,
+   "apprendre": 4,
+   "reunions": 5
+  }
+ },
+ "L'Alter Boutik": {
+  "dispo": [],
+  "public": [
+   "pub-jeunes",
+   "pub-fragiles",
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 4,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "L'Amarrez": {
+  "dispo": [],
+  "public": [
+   "pub-jeunes",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-familiale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 5,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 2,
+   "difference": 5,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Ligue française pour la défense des droits de l'homme et du citoyen (LDH)": {
+  "dispo": [],
+  "public": [],
+  "ambiance": [
+   "amb-serieuse",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 3,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 5,
+   "reunions": 3
+  }
+ },
+ "Oser Forêt Vivante": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-jeunes",
+   "pub-fragiles",
+   "pub-voisins",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-creative",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 1,
+   "difference": 4,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Le Lémurien - Maison de Madagascar": {
+  "dispo": [],
+  "public": [],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 3,
+   "mains": 2,
+   "difference": 4,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Les amis d'Abu Dis - Solidarité Palestine": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 4,
+   "reunions": 3
+  }
+ },
+ "Les amis de Diawar": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Nantes - Port - Accueil": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Aide à Domicile pour tous 44 (ADT)": {
+  "dispo": [],
+  "public": [
+   "pub-seniors",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-familiale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Airmuco Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-familiale",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Al-Anon - Alateen groupes familiaux": {
+  "dispo": [],
+  "public": [
+   "pub-ados",
+   "pub-adultes",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Asso Services Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-seniors",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-familiale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Association Alya Emma": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "Protection civile 44": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-calme",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Association Élisabeth Klüber-Ross": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Association pour le don du sang bénévole à Rezé": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-calme",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 2,
+   "amis": 3,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 1,
+   "reunions": 2
+  }
+ },
+ "100 pour un Nantes Agglo": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-familiale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "France AVC 44": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-familiale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 4,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ },
+ "Gem Le Remue Méninges": {
+  "dispo": [],
+  "public": [
+   "pub-adultes",
+   "pub-fragiles",
+   "pub-voisins"
+  ],
+  "ambiance": [
+   "amb-conviviale",
+   "amb-calme",
+   "amb-creative"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 5,
+   "evenement": 2,
+   "mains": 2,
+   "difference": 2,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "La Maison": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "La vie normale": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-creative",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 4,
+   "difference": 4,
+   "apprendre": 5,
+   "reunions": 3
+  }
+ },
+ "Les Petits Frères des Pauvres": {
+  "dispo": [],
+  "public": [
+   "pub-seniors",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 2
+  }
+ },
+ "Passerelles et Compétences": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 3,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Secours populaire français": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-conviviale"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 2,
+   "reunions": 3
+  }
+ },
+ "Services Régionaux Itinérants (SRI)": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-adultes",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-familiale",
+   "amb-creative",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "SOS Amitié": {
+  "dispo": [],
+  "public": [
+   "pub-enfants",
+   "pub-seniors",
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-serieuse"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 3,
+   "evenement": 4,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 3,
+   "reunions": 4
+  }
+ },
+ "Union Nationale de Familles et Amis de Personnes Malades et/ou Handicapées Psychiques (UNAFAM)": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles",
+   "pub-nature"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-familiale",
+   "amb-militante"
+  ],
+  "notes": {
+   "salle": 3,
+   "amis": 4,
+   "evenement": 3,
+   "mains": 0,
+   "difference": 5,
+   "apprendre": 3,
+   "reunions": 3
+  }
+ },
+ "Vie Libre": {
+  "dispo": [],
+  "public": [
+   "pub-fragiles"
+  ],
+  "ambiance": [
+   "amb-calme",
+   "amb-familiale"
+  ],
+  "notes": {
+   "salle": 4,
+   "amis": 4,
+   "evenement": 2,
+   "mains": 0,
+   "difference": 3,
+   "apprendre": 3,
+   "reunions": 2
+  }
+ }
+}
