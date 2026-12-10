@@ -48,6 +48,14 @@ export const OFFER_LABEL: Record<Criterion, string> = {
   gratitude: "Gratitude",
   energie: "De l'énergie",
   emu: "Émotion",
+  // Réponses de « Dans un an » (pas encore de notes par association).
+  salle: "Parler devant une salle",
+  amis: "Se faire de vrais amis",
+  evenement: "Participer à un événement marquant",
+  mains: "Créer de ses mains",
+  difference: "Faire une différence concrète",
+  apprendre: "Apprendre un truc nouveau",
+  reunions: "Des réunions",
   // Inverted criteria: a high score means more of the thing some people hate.
   patience: "Demande de la patience",
   lire: "Beaucoup de lecture",
@@ -158,7 +166,10 @@ export function matchReasons(
     reasons.push(`Pour ton envie : ${OFFER_LABEL[c].toLowerCase()}`);
   }
 
-  const avoided = Array.from(new Set(detestes)).filter((c) => (view.scores[c] ?? 0) <= 1);
+  // Pas de note pour ce critère (ex. « Les réunions ») : on n'affirme rien.
+  const avoided = Array.from(new Set(detestes)).filter(
+    (c) => view.scores[c] !== undefined && view.scores[c] <= 1,
+  );
   for (const c of avoided.slice(0, 3 - reasons.length)) {
     const card = cardsHate.find((x) => x.criterion === c);
     if (card) reasons.push(`Évite ce que tu détestes : ${card.label.toLowerCase()}`);

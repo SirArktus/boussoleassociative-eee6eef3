@@ -14,12 +14,30 @@ import {
 import { logChoice } from "@/lib/analytics";
 
 export type Step =
-  "welcome" | "intro" | "love" | "hate" | "future" | "feel" | "swipe" | "results" | "browse";
+  | "welcome"
+  | "intro"
+  | "love"
+  | "hate"
+  | "dispo"
+  | "future"
+  | "public"
+  | "ambiance"
+  | "feel"
+  | "swipe"
+  | "results"
+  | "browse";
 
 /** How many top-ranked associations the player swipes through. */
 export const SWIPE_DECK_SIZE = 15;
 
-export type PickKey = "love" | "hate" | "future" | "feel";
+export type PickKey =
+  | "love"
+  | "hate"
+  | "future"
+  | "feel"
+  | "dispo"
+  | "public"
+  | "ambiance";
 
 type Selections = Record<PickKey, string[]>;
 
@@ -55,13 +73,27 @@ type State = {
   reset: () => void;
 };
 
-const LINEAR: Step[] = ["intro", "love", "hate", "future", "feel", "swipe", "results"];
+const LINEAR: Step[] = [
+  "intro",
+  "love",
+  "hate",
+  "dispo",
+  "future",
+  "public",
+  "ambiance",
+  "feel",
+  "swipe",
+  "results",
+];
 
 const initialSelections = (): Selections => ({
   love: [],
   hate: [],
   future: [],
   feel: [],
+  dispo: [],
+  public: [],
+  ambiance: [],
 });
 
 function criteriaOf(cards: Card[], ids: string[]): Criterion[] {
@@ -188,6 +220,11 @@ export const useGame = create<State>()(
       name: "boussole-place",
       storage: createJSONStorage(() => sessionStorage),
       skipHydration: true,
+      // Une partie commencée avant l'ajout des nouvelles questions n'a pas ces clés.
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<State>;
+        return { ...current, ...p, selections: { ...current.selections, ...p.selections } };
+      },
     },
   ),
 );

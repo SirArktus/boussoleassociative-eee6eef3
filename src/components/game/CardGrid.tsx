@@ -23,7 +23,7 @@ export function CardGrid({ cards, onPick, selectedIds = [] }: Props) {
             transition={{ duration: 0.4, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -4, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className={`group relative overflow-hidden rounded-2xl bg-card p-2.5 sm:p-3 text-left aspect-square flex flex-col items-center justify-center gap-1 text-center transition-all ${
+            className={`group relative overflow-hidden rounded-2xl bg-card p-2.5 sm:p-3 aspect-square flex flex-col items-center justify-center gap-1 text-center transition-all ${
               isOrphan ? "col-start-2" : ""
             } ${isSelected ? "border-2" : "border border-border/60 shadow-card hover:shadow-soft"}`}
             style={

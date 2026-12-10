@@ -1,6 +1,7 @@
 // Historique anonyme des parties (voir supabase/historique.sql) : ni identifiant de
 // joueur, ni appareil, ni adresse de page. Best-effort : ne bloque jamais le jeu.
 import { hasRest, rest } from "@/lib/supabase-rest";
+import type { PickKey } from "@/lib/game-store";
 
 export type AnalyticsSource = "site" | "widget";
 
@@ -15,7 +16,7 @@ function send(fn: string, body: unknown) {
   rest(`rpc/${fn}`, body).catch(() => {});
 }
 
-type Selections = Record<"love" | "hate" | "future" | "feel", string[]>;
+type Selections = Record<PickKey, string[]>;
 
 export function logPlaythrough(params: { selections: Selections; top5: { nom: string }[] }) {
   send("enregistrer_partie", {
