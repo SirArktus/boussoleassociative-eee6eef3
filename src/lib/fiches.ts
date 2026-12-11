@@ -46,6 +46,12 @@ export async function loadFiches() {
   }
 }
 
+/** Noms des associations dont la fiche est chargée (donc affichable). */
+export function useFicheNames(): Set<string> {
+  const byId = useFiches((s) => s.byId);
+  return new Set(Object.entries(ids as Record<string, string>).filter(([, id]) => byId[id]).map(([nom]) => nom));
+}
+
 /** Fiche d'une association du jeu (identifiée par son nom), si disponible. */
 export function useFiche(name: string | null | undefined): Fiche | undefined {
   const id = name ? (ids as Record<string, string>)[name] : undefined;
