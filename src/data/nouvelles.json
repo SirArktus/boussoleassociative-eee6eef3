@@ -196,5 +196,95 @@
   "facebook": "",
   "instagram": "",
   "scores": {}
+ },
+ {
+  "nom": "Croix-Rouge française (unité locale de Nantes)",
+  "stand": "",
+  "categorie": "SANTÉ / SOCIAL",
+  "site": "https://benevolat.croix-rouge.fr",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Tombée du Nid",
+  "stand": "",
+  "categorie": "SANTÉ / SOCIAL",
+  "site": "",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Entraide Scolaire Amicale (antenne de Nantes)",
+  "stand": "",
+  "categorie": "ÉDUCATION",
+  "site": "",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Gubbio, la maison des animaux",
+  "stand": "",
+  "categorie": "ENVIRONNEMENT",
+  "site": "",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Latitudes",
+  "stand": "",
+  "categorie": "ÉDUCATION",
+  "site": "",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Pain Contre la Faim 44",
+  "stand": "",
+  "categorie": "SANTÉ / SOCIAL",
+  "site": "",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Société Protectrice des Animaux (Loire-Atlantique)",
+  "stand": "",
+  "categorie": "ENVIRONNEMENT",
+  "site": "",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Twoo, Grandir avec le Mentorat",
+  "stand": "",
+  "categorie": "ÉDUCATION",
+  "site": "",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Cinéma Saint-Paul",
+  "stand": "",
+  "categorie": "CULTURE",
+  "site": "https://cinemastpaul.fr",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
+ },
+ {
+  "nom": "Enfants Réfugiés du Monde Pays de la Loire",
+  "stand": "",
+  "categorie": "SANTÉ / SOCIAL",
+  "site": "https://ermpdl.org",
+  "facebook": "",
+  "instagram": "",
+  "scores": {}
  }
 ]
