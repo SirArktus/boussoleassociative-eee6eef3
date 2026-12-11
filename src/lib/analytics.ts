@@ -7,6 +7,10 @@ export type AnalyticsSource = "site" | "widget";
 
 let source: AnalyticsSource = "site";
 
+export function getAnalyticsSource(): AnalyticsSource {
+  return source;
+}
+
 export function setAnalyticsSource(next: AnalyticsSource) {
   source = next;
 }

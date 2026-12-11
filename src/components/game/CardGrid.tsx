@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
-import type { Card } from "@/lib/game-data";
+import type { SimpleCard } from "@/lib/game-data";
 
 type Props = {
-  cards: Card[];
-  onPick: (c: Card) => void;
+  cards: SimpleCard[];
+  onPick: (c: SimpleCard) => void;
   selectedIds?: string[];
 };
 

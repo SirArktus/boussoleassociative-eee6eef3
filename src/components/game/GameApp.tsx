@@ -10,7 +10,7 @@ import {
   questionDispo,
   questionPublic,
   questionAmbiance,
-  type Card,
+  type SimpleCard,
   type Option,
 } from "@/lib/game-data";
 import { Screen, Title, Sub, NavBar, AppHeader } from "@/components/game/Screen";
@@ -20,6 +20,8 @@ import { Compass } from "@/components/game/Compass";
 import { SwipeDeck } from "@/components/game/SwipeDeck";
 import { ResultsScreen } from "@/components/game/ResultsScreen";
 import { Browse } from "@/components/game/Browse";
+import { Credit } from "@/components/game/Credit";
+import { FeedbackBar } from "@/components/game/FeedbackBar";
 import { AssoDetailSheet } from "@/components/game/AssoDetailSheet";
 
 // Full-page screens that bring their own header (logo + actions).
@@ -32,62 +34,73 @@ export function GameApp() {
     loadFiches();
   }, []);
   return (
-    <main className="min-h-screen flex items-start justify-center">
+    <main className="min-h-screen flex flex-col">
       {step !== "welcome" && !FULL_PAGE.includes(step) && <AppHeader />}
-      <AnimatePresence mode="wait">
-        {step === "welcome" && <Welcome key="welcome" />}
-        {step === "intro" && <Intro key="intro" />}
-        {step === "love" && (
-          <PickScreen key="love" stepKey="love" title="J'adore…" cards={cardsLove} />
-        )}
-        {step === "hate" && (
-          <PickScreen key="hate" stepKey="hate" title="Ça, très peu pour moi…" cards={cardsHate} />
-        )}
-        {step === "dispo" && (
-          <OptionScreen
-            key="dispo"
-            stepKey="dispo"
-            title={questionDispo.title}
-            options={questionDispo.options}
-          />
-        )}
-        {step === "future" && (
-          <PickScreen
-            key="future"
-            stepKey="future"
-            title="Dans un an, j'aimerais…"
-            cards={cardsFuture}
-          />
-        )}
-        {step === "public" && (
-          <OptionScreen
-            key="public"
-            stepKey="public"
-            title={questionPublic.title}
-            options={questionPublic.options}
-            twoColumns
-          />
-        )}
-        {step === "ambiance" && (
-          <OptionScreen
-            key="ambiance"
-            stepKey="ambiance"
-            title={questionAmbiance.title}
-            options={questionAmbiance.options}
-          />
-        )}
-        {step === "feel" && (
-          <PickScreen
-            key="feel"
-            stepKey="feel"
-            title="En rentrant chez moi, j'aimerais ressentir…"
-            cards={cardsFeel}
-          />
-        )}
-        {step === "swipe" && <SwipeDeck key="swipe" />}
-        {step === "results" && <ResultsScreen key="results" />}
-        {step === "browse" && <Browse key="browse" />}
-      </AnimatePresence>
+      <div className="flex w-full flex-1 items-start justify-center">
+        <AnimatePresence mode="wait">
+          {step === "welcome" && <Welcome key="welcome" />}
+          {step === "intro" && <Intro key="intro" />}
+          {step === "love" && (
+            <PickScreen key="love" stepKey="love" title="J'adore…" cards={cardsLove} />
+          )}
+          {step === "hate" && (
+            <PickScreen
+              key="hate"
+              stepKey="hate"
+              title="Ça, très peu pour moi…"
+              cards={cardsHate}
+            />
+          )}
+          {step === "dispo" && (
+            <PickScreen
+              key="dispo"
+              stepKey="dispo"
+              title={questionDispo.title}
+              cards={questionDispo.cards}
+            />
+          )}
+          {step === "future" && (
+            <PickScreen
+              key="future"
+              stepKey="future"
+              title="Dans un an, j'aimerais…"
+              cards={cardsFuture}
+            />
+          )}
+          {step === "public" && (
+            <OptionScreen
+              key="public"
+              stepKey="public"
+              title={questionPublic.title}
+              options={questionPublic.options}
+              twoColumns
+            />
+          )}
+          {step === "ambiance" && (
+            <PickScreen
+              key="ambiance"
+              stepKey="ambiance"
+              title={questionAmbiance.title}
+              cards={questionAmbiance.cards}
+            />
+          )}
+          {step === "feel" && (
+            <PickScreen
+              key="feel"
+              stepKey="feel"
+              title="En rentrant chez moi, j'aimerais ressentir…"
+              cards={cardsFeel}
+            />
+          )}
+          {step === "swipe" && <SwipeDeck key="swipe" />}
+          {step === "results" && <ResultsScreen key="results" />}
+          {step === "browse" && <Browse key="browse" />}
+        </AnimatePresence>
+      </div>
+      <footer className="mt-10 w-full">
+        <Credit />
+        <FeedbackBar />
+      </footer>
       <AssoDetailSheet />
     </main>
   );
@@ -167,7 +180,15 @@ function Intro() {
   );
 }
 
-function PickScreen({ stepKey, title, cards }: { stepKey: PickKey; title: string; cards: Card[] }) {
+function PickScreen({
+  stepKey,
+  title,
+  cards,
+}: {
+  stepKey: PickKey;
+  title: string;
+  cards: SimpleCard[];
+}) {
   const toggleChoice = useGame((s) => s.toggleChoice);
   const next = useGame((s) => s.next);
   const prev = useGame((s) => s.prev);
@@ -192,8 +213,8 @@ function PickScreen({ stepKey, title, cards }: { stepKey: PickKey; title: string
   );
 }
 
-// Question à choix multiples en liste. Elle peut être passée : ces réponses ne
-// comptent pas (encore) dans le classement.
+// Question à choix multiples en liste. Ces réponses ne comptent pas (encore)
+// dans le classement.
 function OptionScreen({
   stepKey,
   title,
@@ -221,13 +242,6 @@ function OptionScreen({
         twoColumns={twoColumns}
       />
       <NavBar onPrev={prev} onNext={next} nextDisabled={selectedIds.length === 0} />
-      <button
-        type="button"
-        onClick={next}
-        className="mt-3 text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 py-1"
-      >
-        Passer cette question
-      </button>
     </Screen>
   );
 }

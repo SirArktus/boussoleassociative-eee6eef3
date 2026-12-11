@@ -44,54 +44,57 @@
 /* :host lets these tokens also apply inside a Shadow DOM (embed widget),
    where :root matches nothing since there is no document root there. */
 :root, :host {
-  /* Design: Causa "Soft Lavender" palette (white + soft violet). */
+  /* Design : palette de l'affiche « La boussole des bénévoles » —
+     bleu nuit #103049, vert d'eau #15857f, menthe #97e2e0, crème #fff4e0. */
   --radius: 1rem;
 
-  --background: hsl(270 40% 99%);
-  --foreground: hsl(260 25% 16%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(260 25% 16%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(260 25% 16%);
+  --background: #fbffff;
+  --foreground: #103049;                    /* bleu nuit */
+  --card: #ffffff;
+  --card-foreground: #103049;
+  --popover: #ffffff;
+  --popover-foreground: #103049;
 
-  --primary: hsl(262 60% 62%);              /* soft violet */
-  --primary-foreground: hsl(270 40% 99%);
-  --primary-glow: hsl(270 75% 78%);         /* bright lavender */
-  --secondary: hsl(280 55% 72%);            /* light mauve */
-  --secondary-foreground: hsl(260 30% 18%);
-  --accent: hsl(250 70% 70%);               /* pastel indigo */
-  --accent-foreground: hsl(270 40% 99%);
-  --muted: hsl(270 30% 96%);
-  --muted-foreground: hsl(260 12% 46%);
-  --destructive: hsl(0 70% 62%);
+  --primary: #15857f;                       /* vert d'eau (traits et boutons de l'affiche) */
+  --primary-foreground: #ffffff;
+  --primary-glow: #97e2e0;                  /* menthe */
+  --secondary: #fff4e0;                     /* crème (encadré « vos retours comptent ») */
+  --secondary-foreground: #103049;
+  --accent: #97e2e0;                        /* menthe (« qui te ressemble. ») */
+  --accent-foreground: #103049;
+  --muted: #eef7f7;
+  --muted-foreground: #526571;
+  --destructive: hsl(0 70% 55%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(270 25% 92%);
-  --input: hsl(270 25% 92%);
-  --ring: hsl(262 60% 62%);
+  --border: #d6e7e8;
+  --input: #d6e7e8;
+  --ring: #15857f;
 
-  /* Boussole compass logo palette (unchanged). */
-  --peach: oklch(0.88 0.09 55);
+  /* Boussole compass logo palette : halo menthe/crème (affiche), aiguille corail. */
+  --peach: #97e2e0;
   --coral: oklch(0.75 0.15 40);
-  --sky: oklch(0.85 0.09 230);
+  --sky: #fff4e0;
   --sand: oklch(0.94 0.05 80);
   --ink: oklch(0.28 0.05 260);
+  --compass-nord: var(--coral);
+  --compass-sud: rgb(16 48 73 / 0.25);
 
   /* Gradients */
-  --gradient-sunset: linear-gradient(135deg, hsl(262 70% 70%) 0%, hsl(270 75% 78%) 50%, hsl(290 65% 80%) 100%);
-  --gradient-sunset-soft: linear-gradient(135deg, hsl(262 70% 70% / 0.10) 0%, hsl(280 65% 80% / 0.10) 50%, hsl(250 70% 78% / 0.10) 100%);
-  --gradient-warm: linear-gradient(135deg, hsl(270 75% 78%) 0%, hsl(290 70% 82%) 100%);
-  --gradient-magenta: linear-gradient(135deg, hsl(280 65% 75%) 0%, hsl(255 65% 72%) 100%);
+  --gradient-sunset: linear-gradient(135deg, #0f706b 0%, #15857f 55%, #1d9a92 100%);
+  --gradient-sunset-soft: linear-gradient(135deg, rgb(21 133 127 / 0.10) 0%, rgb(151 226 224 / 0.16) 100%);
+  --gradient-warm: linear-gradient(135deg, #97e2e0 0%, #3fb3aa 100%);
+  --gradient-magenta: linear-gradient(135deg, #103049 0%, #15857f 100%);
   --gradient-mesh:
-    radial-gradient(at 12% 18%, hsl(262 70% 75% / 0.30) 0px, transparent 50%),
-    radial-gradient(at 88% 12%, hsl(280 70% 82% / 0.28) 0px, transparent 50%),
-    radial-gradient(at 70% 85%, hsl(250 70% 80% / 0.25) 0px, transparent 50%),
-    radial-gradient(at 18% 88%, hsl(290 60% 85% / 0.25) 0px, transparent 50%);
+    radial-gradient(at 12% 18%, rgb(151 226 224 / 0.35) 0px, transparent 50%),
+    radial-gradient(at 88% 12%, rgb(255 244 224 / 0.80) 0px, transparent 50%),
+    radial-gradient(at 70% 85%, rgb(151 226 224 / 0.25) 0px, transparent 50%),
+    radial-gradient(at 18% 88%, rgb(255 244 224 / 0.70) 0px, transparent 50%);
 
   /* Shadows */
-  --shadow-soft: 0 4px 20px -4px hsl(262 40% 50% / 0.08);
-  --shadow-card: 0 12px 40px -12px hsl(262 50% 40% / 0.14);
-  --shadow-glow: 0 20px 60px -15px hsl(262 70% 65% / 0.35);
-  --shadow-magenta: 0 20px 60px -15px hsl(280 65% 70% / 0.32);
+  --shadow-soft: 0 4px 20px -4px rgb(16 48 73 / 0.08);
+  --shadow-card: 0 12px 40px -12px rgb(16 48 73 / 0.16);
+  --shadow-glow: 0 20px 60px -15px rgb(21 133 127 / 0.35);
+  --shadow-magenta: 0 20px 60px -15px rgb(16 48 73 / 0.30);
 }
 
 /*
@@ -114,8 +117,8 @@
 @utility shadow-card { box-shadow: var(--shadow-card); }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @utility shadow-magenta { box-shadow: var(--shadow-magenta); }
-@utility scrim-light { background: linear-gradient(to top, rgb(60 30 110 / 0.12), transparent); }
-@utility scrim-strong { background: linear-gradient(to top, rgb(60 30 110 / 0.18), transparent); }
+@utility scrim-light { background: linear-gradient(to top, rgb(16 48 73 / 0.14), transparent); }
+@utility scrim-strong { background: linear-gradient(to top, rgb(16 48 73 / 0.22), transparent); }
 
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(20px); }
