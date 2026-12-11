@@ -55,7 +55,7 @@ export function Compass({ spinning = true }: { spinning?: boolean }) {
               style={{
                 borderLeft: "8px solid transparent",
                 borderRight: "8px solid transparent",
-                borderBottom: "80px solid oklch(0.75 0.15 40)",
+                borderBottom: "80px solid var(--compass-nord, oklch(0.75 0.15 40))",
               }}
             />
             {/* South half (slate) */}
@@ -64,7 +64,7 @@ export function Compass({ spinning = true }: { spinning?: boolean }) {
               style={{
                 borderLeft: "8px solid transparent",
                 borderRight: "8px solid transparent",
-                borderTop: "80px solid oklch(0.28 0.05 260 / 0.2)",
+                borderTop: "80px solid var(--compass-sud, oklch(0.28 0.05 260 / 0.2))",
               }}
             />
           </div>

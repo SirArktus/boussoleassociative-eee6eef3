@@ -65,6 +65,9 @@ export const allAssociations: Association[] = (associations as Association[]).ma
   scores: { ...a.scores, ...profils[a.nom]?.notes },
 }));
 
+// Carte sans critère de score (questions qui ne comptent pas dans le classement).
+export type SimpleCard = { id: string; label: string; emoji: string };
+
 export type Card = {
   id: string;
   label: string;
@@ -119,11 +122,11 @@ export type Option = { id: string; label: string; hint?: string };
 // gardées dans l'état du jeu et dans l'historique anonyme.
 export const questionDispo = {
   title: "Quand peut-on compter sur toi ?",
-  options: [
-    { id: "dispo-jour", label: "En semaine, en journée" },
-    { id: "dispo-soir", label: "En semaine, en soirée", hint: "après le boulot, avant la série" },
-    { id: "dispo-weekend", label: "Le week-end" },
-  ] as Option[],
+  cards: [
+    { id: "dispo-jour", label: "En semaine, en journée", emoji: "☀️" },
+    { id: "dispo-soir", label: "En semaine, en soirée", emoji: "🌙" },
+    { id: "dispo-weekend", label: "Le week-end", emoji: "🏖️" },
+  ] as SimpleCard[],
 };
 
 export const questionPublic = {
@@ -140,16 +143,17 @@ export const questionPublic = {
   ] as Option[],
 };
 
+// Cartes (même format que les autres questions). Ne comptent pas dans le classement.
 export const questionAmbiance = {
   title: "Quelle ambiance te donne envie de revenir ?",
-  options: [
-    { id: "amb-conviviale", label: "Conviviale et festive", hint: "on reste toujours un peu après" },
-    { id: "amb-calme", label: "Calme et posée" },
-    { id: "amb-serieuse", label: "Sérieuse et organisée" },
-    { id: "amb-familiale", label: "Familiale", hint: "tout le monde se connaît" },
-    { id: "amb-creative", label: "Créative", hint: "on essaie des choses" },
-    { id: "amb-militante", label: "Militante", hint: "on veut que ça bouge" },
-  ] as Option[],
+  cards: [
+    { id: "amb-conviviale", label: "Conviviale et festive", emoji: "🎉" },
+    { id: "amb-calme", label: "Calme et posée", emoji: "🍃" },
+    { id: "amb-serieuse", label: "Sérieuse et organisée", emoji: "📋" },
+    { id: "amb-familiale", label: "Familiale", emoji: "👨‍👩‍👧" },
+    { id: "amb-creative", label: "Créative", emoji: "🎨" },
+    { id: "amb-militante", label: "Militante", emoji: "✊" },
+  ] as SimpleCard[],
 };
 
 // Seuls les critères qu'une carte peut sélectionner : un critère sans carte

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Heart, RotateCcw, Share2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Pencil, RotateCcw, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/game/BrandMark";
 import { useGame } from "@/lib/game-store";
@@ -79,10 +79,16 @@ export function ResultsScreen() {
         {items.length === 0 ? (
           <div className="text-center py-16">
             <p className="text-muted-foreground">Aucun match enregistré.</p>
-            <Button variant="hero" size="lg" className="mt-6" onClick={reset}>
-              <RotateCcw className="h-4 w-4" />
-              Rejouer
-            </Button>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <Button variant="hero" size="lg" onClick={() => goto("love")}>
+                <Pencil className="h-4 w-4" />
+                Modifier mes réponses
+              </Button>
+              <Button variant="soft" size="lg" onClick={reset}>
+                <RotateCcw className="h-4 w-4" />
+                Recommencer
+              </Button>
+            </div>
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -131,9 +137,15 @@ export function ResultsScreen() {
           <Button variant="soft" size="lg" onClick={() => goto("browse")}>
             Parcourir toutes les associations
           </Button>
+        </div>
+        <div className="mt-3 flex flex-col sm:flex-row gap-3 justify-center">
+          <Button variant="soft" size="lg" onClick={() => goto("love")}>
+            <Pencil className="h-4 w-4" />
+            Modifier mes réponses
+          </Button>
           <Button variant="soft" size="lg" onClick={reset}>
             <RotateCcw className="h-4 w-4" />
-            Rejouer
+            Recommencer
           </Button>
         </div>
         {note && (
