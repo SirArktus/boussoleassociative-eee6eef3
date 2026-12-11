@@ -107,7 +107,8 @@ function currentCriteria(sel: Selections) {
     ...criteriaOf(cardsFeel, sel.feel),
   ];
   const detestes = criteriaOf(cardsHate, sel.hate);
-  return { directs, detestes };
+  const choix = { dispo: sel.dispo, public: sel.public, ambiance: sel.ambiance };
+  return { directs, detestes, choix };
 }
 
 // La place de la personne est gardée tant que l'onglet reste ouvert, même après
@@ -141,10 +142,10 @@ export const useGame = create<State>()(
         const st = get();
         if (st.step === "feel") {
           // Questionnaire done: rank everything once, then start swiping.
-          const { directs, detestes } = currentCriteria(st.selections);
+          const { directs, detestes, choix } = currentCriteria(st.selections);
           set({
             step: "swipe",
-            ranked: calculerTousLesScores(directs, detestes),
+            ranked: calculerTousLesScores(directs, detestes, choix),
             swipeIndex: 0,
             liked: [],
             passed: [],
@@ -175,12 +176,12 @@ export const useGame = create<State>()(
       },
 
       results: () => {
-        const { directs, detestes } = currentCriteria(get().selections);
-        return calculerScores(directs, detestes, 5);
+        const { directs, detestes, choix } = currentCriteria(get().selections);
+        return calculerScores(directs, detestes, 5, choix);
       },
 
       fullResults: () => {
-        const { directs, detestes } = currentCriteria(get().selections);
+        const { directs, detestes, choix } = currentCriteria(get().selections);
         return calculerTousLesScores(directs, detestes);
       },
 

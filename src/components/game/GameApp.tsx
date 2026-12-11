@@ -160,21 +160,22 @@ function Intro() {
         >
           ✨ Lançons la recherche !
         </motion.button>
+        <button
+          type="button"
+          onClick={() => goto("browse")}
+          className="w-full text-center rounded-full py-4 px-6 font-medium border border-border/70 bg-card/70 backdrop-blur text-foreground hover:bg-card transition-colors"
+        >
+          Parcourir toutes les associations
+        </button>
+        {/* Sort du site (annuaire de la mairie) : lien discret, annoncé comme tel. */}
         <a
           href="https://www.reze.fr/que-faire-a-reze/vie-associative-2/annuaire-des-associations/"
           target="_blank"
           rel="noreferrer"
-          className="w-full text-center rounded-full py-4 px-6 font-medium border border-border/70 bg-card/70 backdrop-blur text-foreground hover:bg-card transition-colors"
-        >
-          Je sais déjà ce que je veux
-        </a>
-        <button
-          type="button"
-          onClick={() => goto("browse")}
           className="text-center text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 py-1"
         >
-          Parcourir toutes les associations
-        </button>
+          Je sais déjà ce que je veux (annuaire de la mairie) ↗
+        </a>
       </div>
     </Screen>
   );
@@ -213,8 +214,7 @@ function PickScreen({
   );
 }
 
-// Question à choix multiples en liste. Ces réponses ne comptent pas (encore)
-// dans le classement.
+// Question à choix multiples en liste. Une réponse au moins est demandée.
 function OptionScreen({
   stepKey,
   title,

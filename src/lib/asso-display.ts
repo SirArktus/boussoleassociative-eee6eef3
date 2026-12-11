@@ -2,6 +2,7 @@
 // catalogue, detail sheet). Boussole's association data only has a name, a
 // stand, a category, links and 25 criteria scores — everything shown here is
 // derived from those fields; nothing is invented.
+import nouvellesData from "@/data/nouvelles.json";
 import { allAssociations, cardsHate, type Association, type Criterion } from "@/lib/game-data";
 
 export type Gradient = "warm" | "magenta" | "sunset";
@@ -19,6 +20,8 @@ const CATEGORY_STYLES: Record<string, CategoryStyle> = {
     gradient: "magenta",
   },
   INTERNATIONAL: { label: "International", emoji: "🌍", gradient: "sunset" },
+  ENVIRONNEMENT: { label: "Environnement", emoji: "🌱", gradient: "warm" },
+  ÉDUCATION: { label: "Éducation", emoji: "📚", gradient: "sunset" },
 };
 
 const FALLBACK_STYLE: CategoryStyle = {
@@ -140,9 +143,18 @@ function buildView(asso: Association): AssoView {
   };
 }
 
-const VIEWS = new Map<string, AssoView>(allAssociations.map((a) => [a.nom, buildView(a)]));
+// Associations ajoutées après le Forum : visibles dans « Toutes les associations »
+// seulement, pas dans le jeu (pas de notes, donc exclues du classement).
+const nouvelles = nouvellesData as unknown as Association[];
+export const nouvellesIds = new Set(nouvelles.map((a) => a.nom));
 
-export const allViews: AssoView[] = allAssociations.map((a) => VIEWS.get(a.nom) as AssoView);
+const VIEWS = new Map<string, AssoView>(
+  [...allAssociations, ...nouvelles].map((a) => [a.nom, buildView(a)]),
+);
+
+export const allViews: AssoView[] = [...allAssociations, ...nouvelles].map(
+  (a) => VIEWS.get(a.nom) as AssoView,
+);
 
 export function getView(id: string | null | undefined): AssoView | undefined {
   return id ? VIEWS.get(id) : undefined;

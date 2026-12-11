@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/game/BrandMark";
 import { useGame } from "@/lib/game-store";
 import { useKeepScroll } from "@/lib/keep-scroll";
-import { allViews, categoryLabels, gradientClass } from "@/lib/asso-display";
+import { allViews, categoryLabels, gradientClass, nouvellesIds } from "@/lib/asso-display";
+import { useFicheNames } from "@/lib/fiches";
 import { AssoIcon, CardLine } from "@/components/game/FicheContent";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,10 @@ export function Browse() {
   const setCategory = (c: string | null) => useGame.setState({ category: c });
   useKeepScroll("browse");
 
-  const shown = category ? allViews.filter((v) => v.category.label === category) : allViews;
+  // Les associations ajoutées après le Forum n'apparaissent que si leur fiche est publiée.
+  const avecFiche = useFicheNames();
+  const visibles = allViews.filter((v) => !nouvellesIds.has(v.id) || avecFiche.has(v.id));
+  const shown = category ? visibles.filter((v) => v.category.label === category) : visibles;
 
   return (
     <div className="relative w-full min-h-screen overflow-hidden">
@@ -33,7 +37,7 @@ export function Browse() {
         <div className="text-center max-w-2xl mx-auto mb-10 animate-fade-up">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-card/80 backdrop-blur border border-border/60 px-3 py-1 text-xs font-medium text-muted-foreground mb-4">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
-            {allViews.length} associations à découvrir
+            {visibles.length} associations à découvrir
           </span>
           <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight">
             Toutes les <span className="text-gradient-sunset">associations</span>
