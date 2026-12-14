@@ -113,13 +113,13 @@ function FeedbackForm({ step }: { step: keyof typeof PAGE_NUMBERS }) {
             maxLength={MAX_COMMENTAIRE}
             autoComplete="off"
             aria-label="Un commentaire ?"
-            placeholder="Un commentaire ? Écris ici ton idée, un souci, une envie…"
-            className="min-w-0 flex-1 rounded-full border border-border/70 bg-card px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+            placeholder="Un commentaire, une idée ? Écris-les ici."
+            className="min-w-0 flex-1 rounded-full border border-border/70 bg-card px-3 py-2 text-xs text-foreground sm:px-4 sm:text-sm placeholder:text-muted-foreground/70 focus:outline-none"
           />
           <button
             type="submit"
             disabled={!texte.trim() || envoi}
-            className="shrink-0 rounded-full py-2 px-4 text-sm font-semibold text-primary-foreground bg-gradient-sunset shadow-card disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
+            className="shrink-0 rounded-full py-2 px-3 text-xs font-semibold sm:px-4 sm:text-sm text-primary-foreground bg-gradient-sunset shadow-card disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
           >
             Envoyer
           </button>
