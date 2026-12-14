@@ -7,7 +7,7 @@ import { motsCles, useFiche } from "@/lib/fiches";
 import { AssoIcon } from "@/components/game/FicheContent";
 
 /** Sens du swipe qui vaut « 👍 » (l'autre sens vaut « ❌ »), comme dans la légende. */
-export const LIKE_DIRECTION: "left" | "right" = "left";
+export const LIKE_DIRECTION: "left" | "right" = "right";
 
 interface SwipeCardProps {
   view: AssoView;
@@ -78,7 +78,7 @@ export function SwipeCard({ view, rank, reasons, status, onLike, onPass, onOpen 
         <motion.div
           style={{ opacity: likeOpacity }}
           className={cn(
-            "absolute top-1/2 -translate-y-1/2 text-7xl leading-none drop-shadow-lg",
+            "absolute top-1/2 -translate-y-1/2 text-[9rem] leading-none drop-shadow-lg",
             LIKE_DIRECTION === "left" ? "left-5" : "right-5",
           )}
           aria-hidden
@@ -88,7 +88,7 @@ export function SwipeCard({ view, rank, reasons, status, onLike, onPass, onOpen 
         <motion.div
           style={{ opacity: passOpacity }}
           className={cn(
-            "absolute top-1/2 -translate-y-1/2 text-7xl leading-none drop-shadow-lg",
+            "absolute top-1/2 -translate-y-1/2 text-[9rem] leading-none drop-shadow-lg",
             LIKE_DIRECTION === "left" ? "right-5" : "left-5",
           )}
           aria-hidden
