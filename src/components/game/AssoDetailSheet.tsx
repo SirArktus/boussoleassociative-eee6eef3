@@ -45,10 +45,10 @@ export function AssoDetailSheet() {
   const handleMatch = () => {
     if (!view) return;
     if (!isLiked) {
-      // Matching the card currently on top of the deck also moves the deck on.
-      const { step, ranked, swipeIndex } = useGame.getState();
-      const current = ranked.slice(0, SWIPE_DECK_SIZE)[swipeIndex];
-      if (step === "swipe" && current?.nom === view.id) swipe(view.id, "like");
+      // Dans le jeu, le vote passe par le même chemin que le swipe (un seul vote par fiche).
+      const { step, ranked } = useGame.getState();
+      const inDeck = ranked.slice(0, SWIPE_DECK_SIZE).some((r) => r.nom === view.id);
+      if (step === "swipe" && inDeck) swipe(view.id, "like");
       else addLike(view.id);
     }
     openAsso(null);

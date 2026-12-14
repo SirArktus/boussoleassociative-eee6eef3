@@ -4,7 +4,7 @@
 -- (un vote ou un commentaire), avec la date et l'heure exactes et le numéro de page.
 --
 -- Numéros de page : 1 intro · 2 J'adore · 3 Très peu pour moi · 4 Disponibilités ·
--- 5 Dans un an · 6 Pour qui · 7 Ambiance · 8 En rentrant chez moi · 9 Swipe ·
+-- 5 Dans un an · 6 Avec qui · 7 Ambiance · 8 En rentrant chez moi · 9 Swipe ·
 -- 10 Mes associations (résultats) · 11 Catalogue.
 
 CREATE TABLE IF NOT EXISTS public.retours_pages (

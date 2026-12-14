@@ -3,10 +3,11 @@ import { useGame } from "@/lib/game-store";
 import { getAnalyticsSource } from "@/lib/analytics";
 import { MAX_COMMENTAIRE, PAGE_NUMBERS, sendFeedback, type Avis } from "@/lib/feedback";
 
-const AVIS: { id: Avis; emoji: string; label: string }[] = [
-  { id: "aime", emoji: "👍", label: "J'aime cette page" },
-  { id: "a_retravailler", emoji: "🛠️", label: "Page à retravailler" },
-  { id: "a_retirer", emoji: "🗑️", label: "Page à retirer" },
+// Libellé sur 2 lignes à côté de l'émoji : les 3 boutons tiennent sur une ligne en mobile.
+const AVIS: { id: Avis; emoji: string; lines: [string, string] }[] = [
+  { id: "aime", emoji: "👍", lines: ["J'aime", "cette page"] },
+  { id: "a_retravailler", emoji: "🛠️", lines: ["Page à", "retravailler"] },
+  { id: "a_retirer", emoji: "🗑️", lines: ["Page", "à retirer"] },
 ];
 
 // Bandeau de retours pour la phase de test : en bas de chaque page (sauf le lancement).
@@ -55,14 +56,18 @@ function FeedbackForm({ step }: { step: keyof typeof PAGE_NUMBERS }) {
   return (
     <section
       aria-label="Ton retour sur cette page"
-      className="relative z-10 w-full border-t border-primary/30 bg-secondary px-5 py-5"
+      className="relative z-10 w-full border-t border-primary/30 bg-secondary px-4 py-3"
     >
-      <div className="mx-auto w-full max-w-2xl flex flex-col items-center gap-3 text-center">
+      <div className="mx-auto w-full max-w-2xl flex flex-col items-center gap-2 text-center">
         <p className="text-sm text-muted-foreground">
           Quiz en construction. Ton retour nous est précieux.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Ton avis">
+        <div
+          className="grid w-full max-w-xl grid-cols-3 gap-1.5"
+          role="group"
+          aria-label="Ton avis"
+        >
           {AVIS.map((a) => {
             const selected = avis === a.id;
             return (
@@ -71,7 +76,8 @@ function FeedbackForm({ step }: { step: keyof typeof PAGE_NUMBERS }) {
                 type="button"
                 onClick={() => voter(a.id)}
                 aria-pressed={selected}
-                className={`rounded-full py-2 px-4 text-sm font-medium bg-card text-foreground transition-colors hover:bg-card/80 ${
+                aria-label={a.lines.join(" ")}
+                className={`flex items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-left text-[11px] font-medium leading-tight bg-card text-foreground transition-colors hover:bg-card/80 sm:text-xs ${
                   selected ? "border-2" : "border border-border/70"
                 }`}
                 style={
@@ -85,16 +91,20 @@ function FeedbackForm({ step }: { step: keyof typeof PAGE_NUMBERS }) {
                     : undefined
                 }
               >
-                <span aria-hidden>{a.emoji}</span> {a.label}
+                <span aria-hidden className="text-base leading-none sm:text-lg">
+                  {a.emoji}
+                </span>
+                <span aria-hidden>
+                  {a.lines[0]}
+                  <br />
+                  {a.lines[1]}
+                </span>
               </button>
             );
           })}
         </div>
 
-        <form onSubmit={envoyer} className="flex w-full max-w-xl flex-wrap items-center justify-center gap-2">
-          <label htmlFor={`retour-${step}`} className="w-full text-sm text-muted-foreground sm:w-auto sm:shrink-0">
-            Un commentaire ?
-          </label>
+        <form onSubmit={envoyer} className="flex w-full max-w-xl items-center gap-2">
           <input
             id={`retour-${step}`}
             type="text"
@@ -102,13 +112,14 @@ function FeedbackForm({ step }: { step: keyof typeof PAGE_NUMBERS }) {
             onChange={(e) => setTexte(e.target.value)}
             maxLength={MAX_COMMENTAIRE}
             autoComplete="off"
-            placeholder="Ton idée, un souci, une envie…"
-            className="min-w-[10rem] flex-1 rounded-full border border-border/70 bg-card px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+            aria-label="Un commentaire ?"
+            placeholder="Un commentaire, une idée ? Écris-les ici."
+            className="min-w-0 flex-1 rounded-full border border-border/70 bg-card px-3 py-2 text-xs text-foreground sm:px-4 sm:text-sm placeholder:text-muted-foreground/70 focus:outline-none"
           />
           <button
             type="submit"
             disabled={!texte.trim() || envoi}
-            className="shrink-0 rounded-full py-2 px-5 text-sm font-semibold text-primary-foreground bg-gradient-sunset shadow-card disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
+            className="shrink-0 rounded-full py-2 px-3 text-xs font-semibold sm:px-4 sm:text-sm text-primary-foreground bg-gradient-sunset shadow-card disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
           >
             Envoyer
           </button>

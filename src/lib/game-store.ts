@@ -66,7 +66,10 @@ type State = {
   fullResults: () => Result[];
   criteria: () => { directs: Criterion[]; detestes: Criterion[] };
   /** Swipe the current deck card: advances the deck. */
+  /** Vote (ou change son vote) sur une association du jeu. */
   swipe: (id: string, decision: "like" | "pass") => void;
+  /** Carte du jeu actuellement au centre de l'écran de défilement. */
+  setSwipeIndex: (i: number) => void;
   /** Add a match without moving the deck (catalogue, detail sheet). */
   addLike: (id: string) => void;
   openAsso: (id: string | null) => void;
@@ -188,13 +191,24 @@ export const useGame = create<State>()(
       criteria: () => currentCriteria(get().selections),
 
       swipe: (id, decision) => {
+        const s0 = get();
+        // Un seul vote par association : revoter remplace le vote précédent.
+        const already = decision === "like" ? s0.liked.includes(id) : s0.passed.includes(id);
+        if (already) return;
         logChoice(id, decision);
         set((s) => ({
-          liked: decision === "like" && !s.liked.includes(id) ? [...s.liked, id] : s.liked,
-          passed: decision === "pass" && !s.passed.includes(id) ? [...s.passed, id] : s.passed,
-          swipeIndex: s.swipeIndex + 1,
+          liked:
+            decision === "like"
+              ? [...s.liked, id]
+              : s.liked.filter((x) => x !== id),
+          passed:
+            decision === "pass"
+              ? [...s.passed, id]
+              : s.passed.filter((x) => x !== id),
         }));
       },
+
+      setSwipeIndex: (i) => set({ swipeIndex: i }),
 
       addLike: (id) => {
         if (!get().liked.includes(id)) logChoice(id, "like");

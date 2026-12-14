@@ -130,7 +130,7 @@ export const questionDispo = {
 };
 
 export const questionPublic = {
-  title: "Pour qui as-tu envie d'agir ?",
+  title: "Avec qui as-tu envie d'agir ?",
   options: [
     { id: "pub-enfants", label: "Enfants (jusqu'à 10 ans)" },
     { id: "pub-ados", label: "Ados (11 à 17 ans)" },
